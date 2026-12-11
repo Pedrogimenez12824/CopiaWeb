@@ -2,36 +2,19 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ChartNoAxesColumnIncreasing,
-  Clock,
   Handshake,
   Heart,
   House,
   KeyRound,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
   Tag,
 } from "lucide-react";
-import { ContactForm } from "@/components/sites/solyhogar/contact-form";
-import { datos, inmuebles, orPendiente, servicios, valores } from "@/components/sites/solyhogar/datos";
-import { Header } from "@/components/sites/solyhogar/header";
-import { BarraInferior, Footer } from "@/components/sites/solyhogar/footer";
+import { BotonContorno, Contacto, Pagina } from "@/components/sites/solyhogar/bloques";
+import { datos, inmuebles, servicios, valores } from "@/components/sites/solyhogar/datos";
+import { formatoFecha, noticias } from "@/components/sites/solyhogar/noticias";
 import { InmuebleCard } from "@/components/sites/solyhogar/inmueble-card";
 import { InstagramIcon, LogoMark, LogoStacked } from "@/components/sites/solyhogar/logo";
 
 const iconosValores = [Handshake, House, ChartNoAxesColumnIncreasing, Heart];
-
-function BotonContorno({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <Link
-      href={href}
-      className="inline-flex h-10 items-center rounded-full border-2 border-gold px-6 text-xs font-semibold tracking-wider text-gold transition hover:bg-gold hover:text-ink"
-    >
-      {children}
-    </Link>
-  );
-}
 
 function Hero() {
   return (
@@ -79,7 +62,7 @@ function Accesos() {
       Icono: Tag,
       titulo: "¿Vendes un inmueble?",
       texto: "Pídenos una valoración gratis y te diremos cuánto vale tu casa para que puedas venderla rápidamente.",
-      enlace: "#contacto",
+      enlace: "/valoracion",
       cta: "- valoración gratuita",
     },
   ];
@@ -98,9 +81,9 @@ function Accesos() {
             <div className="sm:py-7">
               <h2 className="text-xl font-bold text-gold sm:text-[1.35rem]">{titulo}</h2>
               <p className="mt-2 text-[1.05rem] leading-relaxed text-cream/80">{texto}</p>
-              <a href={enlace} className="mt-3 inline-block text-[1.1rem] font-semibold text-gold-light underline underline-offset-4 hover:text-gold">
+              <Link href={enlace} className="mt-3 inline-block text-[1.1rem] font-semibold text-gold-light underline underline-offset-4 hover:text-gold">
                 {cta}
-              </a>
+              </Link>
             </div>
           </div>
         ))}
@@ -199,7 +182,7 @@ function Nosotros() {
           </div>
           {datos.fundador && <p className="mt-6 font-script text-4xl text-gold">{datos.fundador}</p>}
           <div className="mt-8 flex flex-wrap gap-4">
-            <BotonContorno href="#contacto">Hablemos</BotonContorno>
+            <BotonContorno href="/quienes-somos">Conócenos</BotonContorno>
             <a href={datos.instagramUrl} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-2 text-sm font-semibold text-gold-light hover:text-gold">
               <InstagramIcon className="size-5" />@{datos.instagramUsuario}
             </a>
@@ -224,7 +207,7 @@ function Servicios() {
             </div>
             <h3 className="mt-8 text-[1.2rem] font-semibold text-cream">{s.titulo}</h3>
             <p className="mt-3 flex-1 text-[1.05rem] leading-relaxed text-cream/70">{s.texto}</p>
-            <a href={s.enlace} className="mt-5 text-[1.1rem] font-bold text-gold hover:text-gold-light">{s.cta}</a>
+            <Link href={s.enlace} className="mt-5 text-[1.1rem] font-bold text-gold hover:text-gold-light">{s.cta}</Link>
           </div>
         ))}
       </div>
@@ -232,63 +215,38 @@ function Servicios() {
   );
 }
 
-function DatoContacto({ Icono, children }: { Icono: React.ComponentType<{ className?: string }>; children: React.ReactNode }) {
+function Noticias() {
+  if (noticias.length === 0) return null;
   return (
-    <li className="flex items-center gap-4 text-sm text-cream/85">
-      <Icono className="size-[18px] shrink-0 text-gold" />
-      <span>{children}</span>
-    </li>
-  );
-}
-
-function Contacto() {
-  return (
-    <section id="contacto" className="scroll-mt-16 bg-ink-2 px-4 py-12 sm:px-[30px]">
-      <div className="mx-auto grid max-w-[1380px] overflow-hidden rounded-[20px] bg-panel ring-1 ring-gold/15 lg:grid-cols-[1fr_0.75fr]">
-        <div className="border-b border-white/10 p-6 sm:p-8 lg:border-b-0 lg:border-r">
-          <div className="flex items-center gap-4">
-            <span className="grid size-[50px] place-items-center rounded-lg border border-gold/40 bg-ink">
-              <LogoMark className="w-9" />
-            </span>
-            <div className="text-sm leading-snug text-cream/80">
-              <p className="font-bold text-cream">Sol &amp; Hogar Inmobiliaria</p>
-              <p>{orPendiente(datos.direccion)}</p>
-            </div>
-          </div>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <div className="relative min-h-[260px] overflow-hidden rounded-xl ring-1 ring-gold/15">
-              <Image src="/sites/solyhogar/fundador.jpg" alt="Equipo de Sol & Hogar" fill className="object-cover object-top" sizes="(min-width:768px) 340px, 100vw" />
-            </div>
-            <ul className="flex flex-col justify-center gap-6 rounded-xl bg-white/[0.04] p-6">
-              <DatoContacto Icono={MapPin}>{orPendiente(datos.direccion)}</DatoContacto>
-              <DatoContacto Icono={Clock}>{orPendiente(datos.horario)}</DatoContacto>
-              <DatoContacto Icono={Phone}>
-                {datos.telefono ? <a href={`tel:${datos.telefono}`} className="hover:text-gold">{datos.telefono}</a> : "Por confirmar"}
-              </DatoContacto>
-              <DatoContacto Icono={MessageCircle}>
-                {datos.whatsapp ? <a href={`https://wa.me/${datos.whatsapp.replace(/\D/g, "")}`} className="hover:text-gold">{datos.whatsapp}</a> : "Por confirmar"}
-              </DatoContacto>
-              <DatoContacto Icono={Mail}>
-                {datos.email ? <a href={`mailto:${datos.email}`} className="hover:text-gold">{datos.email}</a> : "Por confirmar"}
-              </DatoContacto>
-              <DatoContacto Icono={InstagramIcon}>
-                <a href={datos.instagramUrl} target="_blank" rel="noreferrer" className="hover:text-gold">@{datos.instagramUsuario}</a>
-              </DatoContacto>
-            </ul>
-          </div>
-          <h3 className="mt-8 text-lg font-bold text-cream">Nuestro equipo</h3>
-          <div className="mt-4 flex flex-wrap gap-10">
-            <div className="flex flex-col items-center text-center">
-              <div className="relative size-[90px] overflow-hidden rounded-full ring-2 ring-gold/50">
-                <Image src="/sites/solyhogar/fundador.jpg" alt="" fill className="object-cover object-top" sizes="90px" />
-              </div>
-              {datos.fundador && <p className="mt-2 text-sm text-cream/80">{datos.fundador}</p>}
-              <p className="mt-2 text-xs font-bold tracking-wider text-gold">FUNDADOR</p>
-            </div>
-          </div>
+    <section className="bg-panel px-4 py-16 sm:px-[45px] sm:py-20">
+      <div className="mx-auto max-w-[1350px]">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="text-2xl font-bold text-cream sm:text-[1.75rem]">Noticias y consejos</h2>
+          <Link href="/noticias" className="text-sm font-semibold text-gold hover:text-gold-light">
+            Ver todas
+          </Link>
         </div>
-        <div className="p-6 sm:p-8">
-          <ContactForm />
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {noticias.slice(0, 3).map((n) => (
+            <Link key={n.slug} href={`/noticias/${n.slug}`} className="group flex flex-col rounded-[20px] bg-ink-2 p-3 ring-1 ring-gold/15 transition hover:ring-gold/50">
+              <div className="relative h-[180px] overflow-hidden rounded-xl bg-[linear-gradient(135deg,#1d1914,#0d0c0b)]">
+                {n.imagen ? (
+                  <Image src={n.imagen} alt="" fill className="object-cover" sizes="(min-width:768px) 33vw, 100vw" />
+                ) : (
+                  <LogoMark className="absolute inset-0 m-auto w-24 opacity-25" />
+                )}
+                <span className="absolute bottom-3 left-3 rounded-full bg-gold px-2.5 py-0.5 text-[0.65rem] font-bold tracking-wider text-ink">
+                  {n.categoria.toUpperCase()}
+                </span>
+              </div>
+              <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
+                <p className="text-xs text-cream/50">{formatoFecha(n.fecha)}</p>
+                <h3 className="mt-1 text-lg font-bold leading-snug text-cream">{n.titulo}</h3>
+                <p className="mt-2 flex-1 text-[0.95rem] leading-relaxed text-cream/70">{n.resumen}</p>
+                <span className="mt-4 self-end rounded-full bg-gold px-4 py-1 text-[0.7rem] font-bold text-ink">LEER MÁS</span>
+              </div>
+            </Link>
+          ))}
         </div>
       </div>
     </section>
@@ -297,20 +255,16 @@ function Contacto() {
 
 export default function Home() {
   return (
-    <>
-      <Header />
-      <main className="flex-1 pb-[60px] sm:pb-[64px]">
-        <Hero />
-        <Accesos />
-        <Inmuebles />
-        <Banner />
-        <Valores />
-        <Nosotros />
-        <Servicios />
-        <Contacto />
-        <Footer />
-      </main>
-      <BarraInferior />
-    </>
+    <Pagina>
+      <Hero />
+      <Accesos />
+      <Inmuebles />
+      <Banner />
+      <Noticias />
+      <Nosotros />
+      <Valores />
+      <Servicios />
+      <Contacto />
+    </Pagina>
   );
 }

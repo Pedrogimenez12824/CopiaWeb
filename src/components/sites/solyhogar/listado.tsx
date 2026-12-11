@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { SlidersHorizontal } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { tiposInmueble, type Inmueble } from "./datos";
@@ -9,13 +10,25 @@ import { formatoPrecio, InmuebleCard } from "./inmueble-card";
 
 const POR_PAGINA = 12;
 
-type Orden = "recientes" | "precio-asc" | "precio-desc" | "metros-desc";
+type Orden = "recientes" | "precio-desc" | "precio-asc" | "hab-desc" | "hab-asc" | "metros-desc" | "metros-asc";
 const ordenes: { valor: Orden; texto: string }[] = [
   { valor: "recientes", texto: "Más recientes" },
-  { valor: "precio-asc", texto: "Precio más bajo" },
-  { valor: "precio-desc", texto: "Precio más alto" },
-  { valor: "metros-desc", texto: "Más superficie" },
+  { valor: "precio-desc", texto: "Más caros" },
+  { valor: "precio-asc", texto: "Más baratos" },
+  { valor: "hab-desc", texto: "Más habitaciones" },
+  { valor: "hab-asc", texto: "Menos habitaciones" },
+  { valor: "metros-desc", texto: "Más grandes" },
+  { valor: "metros-asc", texto: "Más pequeños" },
 ];
+
+const comparar: Record<Exclude<Orden, "recientes">, (a: Inmueble, b: Inmueble) => number> = {
+  "precio-desc": (a, b) => b.precio - a.precio,
+  "precio-asc": (a, b) => a.precio - b.precio,
+  "hab-desc": (a, b) => (b.dormitorios ?? 0) - (a.dormitorios ?? 0),
+  "hab-asc": (a, b) => (a.dormitorios ?? 0) - (b.dormitorios ?? 0),
+  "metros-desc": (a, b) => (b.metros ?? 0) - (a.metros ?? 0),
+  "metros-asc": (a, b) => (a.metros ?? 0) - (b.metros ?? 0),
+};
 
 type Rango = [number, number];
 
@@ -101,7 +114,13 @@ const selectCls =
   "h-10 rounded-lg border border-white/10 bg-white/[0.06] px-3 text-sm text-cream outline-none focus:border-gold [&>option]:bg-ink";
 
 export function Listado({ inmuebles }: { inmuebles: Inmueble[] }) {
-  const [operacion, setOperacionState] = useState<"todas" | Inmueble["operacion"]>("todas");
+  // Permite enlaces ya filtrados, p. ej. /inmuebles?tipo=Casa o /inmuebles?operacion=alquiler
+  const query = useSearchParams();
+  const tipoInicial = query.get("tipo");
+  const opInicial = query.get("operacion");
+  const [operacion, setOperacionState] = useState<"todas" | Inmueble["operacion"]>(
+    opInicial === "venta" || opInicial === "alquiler" ? opInicial : "todas",
+  );
   const limPrecio = useMemo(
     () =>
       limites(
@@ -119,7 +138,9 @@ export function Listado({ inmuebles }: { inmuebles: Inmueble[] }) {
     [inmuebles],
   );
 
-  const [tipo, setTipo] = useState<string>("todos");
+  const [tipo, setTipo] = useState<string>(
+    tipoInicial && (tiposInmueble as readonly string[]).includes(tipoInicial) ? tipoInicial : "todos",
+  );
   const [precio, setPrecio] = useState<Rango>(limPrecio);
   const [metros, setMetros] = useState<Rango>(limMetros);
   const [orden, setOrden] = useState<Orden>("recientes");
@@ -136,11 +157,7 @@ export function Listado({ inmuebles }: { inmuebles: Inmueble[] }) {
         (p.metros ?? 0) >= metros[0] &&
         (p.metros ?? 0) <= metros[1],
     );
-    const copia = [...lista];
-    if (orden === "precio-asc") copia.sort((a, b) => a.precio - b.precio);
-    if (orden === "precio-desc") copia.sort((a, b) => b.precio - a.precio);
-    if (orden === "metros-desc") copia.sort((a, b) => (b.metros ?? 0) - (a.metros ?? 0));
-    return copia;
+    return orden === "recientes" ? lista : [...lista].sort(comparar[orden]);
   }, [inmuebles, operacion, tipo, precio, metros, orden]);
 
   const paginas = Math.max(1, Math.ceil(resultados.length / POR_PAGINA));

@@ -17,13 +17,43 @@ export const datos = {
   telefono: "",
   whatsapp: "", // con prefijo, sin espacios: "+34600000000"
   email: "",
+  // Enlace de Google Maps de la oficina (botón "Cómo llegar"). Si está vacío se usa la dirección.
+  mapaUrl: "",
+};
+
+export const equipo: { nombre: string; cargo: string; foto?: string }[] = [
+  { nombre: datos.fundador, cargo: "Fundador", foto: "/sites/solyhogar/fundador.jpg" },
+];
+
+// Página "Nuestro barrio".
+export const barrio: { nombre: string; texto: string; servicios: ServicioCercano[] } = {
+  nombre: "", // "La Rubia", "Parquesol"...
+  texto: "",
+  servicios: [],
+};
+
+// Datos para las páginas legales (aviso legal, privacidad y cookies).
+export const legal = {
+  titular: "", // nombre de la persona o razón social
+  nif: "",
+  domicilio: "",
+  registro: "", // inscripción en el registro mercantil o de agentes, si aplica
 };
 
 export const tiposInmueble = ["Piso", "Casa", "Ático", "Dúplex", "Local", "Garaje", "Trastero", "Terreno"] as const;
 export type TipoInmueble = (typeof tiposInmueble)[number];
 
+export type ClaseEnergetica = "A" | "B" | "C" | "D" | "E" | "F" | "G";
+
+export type ServicioCercano = {
+  categoria: "Transporte" | "Colegios" | "Farmacias" | "Salud" | "Supermercados" | "Parques" | "Restaurantes" | "Bancos";
+  nombre: string;
+  distancia: string; // "200 m", "1,2 km"
+};
+
 export type Inmueble = {
-  id: string; // único, sin espacios: "piso-centro-1"
+  id: string; // único, sin espacios; también es la dirección de su ficha: /inmuebles/<id>
+  referencia?: string;
   operacion: "venta" | "alquiler";
   tipo: TipoInmueble;
   zona: string; // "Valladolid, Parquesol"
@@ -32,8 +62,12 @@ export type Inmueble = {
   metros?: number;
   dormitorios?: number;
   banos?: number;
-  imagen?: string; // ruta en /public, p. ej. "/sites/solyhogar/inmuebles/piso-1.jpg"
-  url?: string; // enlace a la ficha, si la hay
+  fotos?: string[]; // rutas en /public; la primera es la portada. P. ej. "/sites/solyhogar/inmuebles/piso-1/1.jpg"
+  descripcion?: string; // párrafos separados por una línea en blanco
+  caracteristicas?: { etiqueta: string; valor: string }[]; // Calefacción, Año de construcción, Planta...
+  extras?: string[]; // "Ascensor", "Terraza", "Trastero"...
+  energia?: { clase: ClaseEnergetica | "En trámite"; consumo?: number; emisiones?: number };
+  serviciosCercanos?: ServicioCercano[];
 };
 
 // Inmuebles. El primero de la lista es el más reciente.
@@ -69,19 +103,19 @@ export const servicios = [
   {
     titulo: "Vender tu vivienda",
     texto: "Preparamos, publicitamos y enseñamos tu casa para venderla rápido y bien.",
-    enlace: "#contacto",
+    enlace: "/valoracion",
     cta: "Quiero vender",
   },
   {
     titulo: "Valoración gratuita",
     texto: "Te decimos cuánto vale tu casa según el mercado real de tu zona, sin compromiso.",
-    enlace: "#contacto",
+    enlace: "/valoracion",
     cta: "Pedir valoración",
   },
   {
     titulo: "Acompañamiento completo",
     texto: "Te ayudamos con papeles, notaría y todo el proceso hasta la firma.",
-    enlace: "#contacto",
+    enlace: "/contacto",
     cta: "Hablar con nosotros",
   },
 ] as const;

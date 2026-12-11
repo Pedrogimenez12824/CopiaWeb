@@ -11,11 +11,11 @@ import { InstagramIcon, Logo } from "./logo";
 const quienesSomos = [
   { href: "/quienes-somos", label: "Sobre nosotros" },
   { href: "/servicios", label: "Nuestros servicios" },
-  { href: "/valoracion", label: "Valoración de inmuebles" },
 ];
 
 const principales = [
   { href: "/inmuebles", label: "Inmuebles en venta" },
+  { href: "/valoracion", label: "Valoración de inmuebles" },
   { href: "/trabaja-con-nosotros", label: "Trabaja con nosotros" },
   { href: "/noticias", label: "Noticias inmobiliarias" },
 ];
@@ -26,7 +26,7 @@ function activo(pathname: string, href: string) {
 
 const filaMovil = "flex items-center justify-between py-4 text-left text-lg font-semibold transition-colors hover:text-gold";
 
-const pastilla = "rounded-full px-3 py-1.5 text-[0.9rem] font-semibold transition-colors";
+const pastilla = "whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.85rem] font-semibold transition-colors 2xl:px-3 2xl:text-[0.9rem]";
 
 export function Header() {
   const pathname = usePathname();
@@ -93,13 +93,16 @@ export function Header() {
           <Logo size="md" className="hidden sm:inline-flex" />
         </Link>
 
-        <nav className="hidden items-center gap-2 xl:flex 2xl:gap-4" aria-label="Principal">
-          <Link
-            href={principales[0].href}
-            className={cn(pastilla, activo(pathname, principales[0].href) ? "bg-gold/15 text-gold" : "text-cream/85 hover:text-gold")}
-          >
-            {principales[0].label}
-          </Link>
+        <nav className="hidden items-center gap-1 xl:flex 2xl:gap-3" aria-label="Principal">
+          {principales.slice(0, 2).map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={cn(pastilla, activo(pathname, l.href) ? "bg-gold/15 text-gold" : "text-cream/85 hover:text-gold")}
+            >
+              {l.label}
+            </Link>
+          ))}
 
           <div ref={menuRef} className="relative">
             <button
@@ -131,7 +134,7 @@ export function Header() {
             )}
           </div>
 
-          {principales.slice(1).map((l) => (
+          {principales.slice(2).map((l) => (
             <Link
               key={l.href}
               href={l.href}
@@ -143,7 +146,7 @@ export function Header() {
           <Link
             href="/contacto"
             className={cn(
-              "flex items-center gap-2 px-2 text-[0.9rem] font-semibold transition-colors hover:text-gold-light",
+              "flex items-center gap-2 whitespace-nowrap px-2 text-[0.85rem] font-semibold transition-colors hover:text-gold-light 2xl:text-[0.9rem]",
               activo(pathname, "/contacto") ? "text-gold-light" : "text-gold",
             )}
           >
@@ -191,12 +194,14 @@ export function Header() {
                 <ChevronRight className="size-5 text-gold/60" />
               </Link>
             </li>
-            <li>
-              <Link href={principales[0].href} className={cn(filaMovil, activo(pathname, principales[0].href) ? "text-gold" : "text-cream")}>
-                {principales[0].label}
-                <ChevronRight className="size-5 text-gold/60" />
-              </Link>
-            </li>
+            {principales.slice(0, 2).map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className={cn(filaMovil, activo(pathname, l.href) ? "text-gold" : "text-cream")}>
+                  {l.label}
+                  <ChevronRight className="size-5 text-gold/60" />
+                </Link>
+              </li>
+            ))}
             <li>
               <button
                 type="button"
@@ -225,7 +230,7 @@ export function Header() {
                 ))}
               </ul>
             </li>
-            {principales.slice(1).map((l) => (
+            {principales.slice(2).map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className={cn(filaMovil, activo(pathname, l.href) ? "text-gold" : "text-cream")}>
                   {l.label}
@@ -236,21 +241,13 @@ export function Header() {
           </ul>
 
           <div className="mt-auto pt-8">
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Link
-                href="/contacto"
-                className="flex items-center justify-center gap-2 rounded-full bg-gold px-5 py-3.5 font-bold text-ink transition-colors hover:bg-gold-light"
-              >
-                <Mail className="size-5" />
-                Contacta con nosotros
-              </Link>
-              <Link
-                href="/valoracion"
-                className="flex items-center justify-center rounded-full border border-gold/60 px-5 py-3.5 font-bold text-gold transition-colors hover:bg-gold/10"
-              >
-                Valora tu vivienda
-              </Link>
-            </div>
+            <Link
+              href="/contacto"
+              className="flex items-center justify-center gap-2 rounded-full bg-gold px-5 py-3.5 font-bold text-ink transition-colors hover:bg-gold-light"
+            >
+              <Mail className="size-5" />
+              Contacta con nosotros
+            </Link>
             <a
               href={datos.instagramUrl}
               target="_blank"

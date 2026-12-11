@@ -177,3 +177,19 @@
   outline: 2px solid var(--color-gold-light);
   outline-offset: 2px;
 }
+
+/* Menú móvil: entrada suave */
+.menu-movil:not([hidden]) {
+  animation: menu-entra 0.22s ease-out;
+}
+@keyframes menu-entra {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-movil:not([hidden]) {
+    animation: none;
+  }
+}

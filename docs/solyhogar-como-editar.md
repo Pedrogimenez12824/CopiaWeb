@@ -2,7 +2,7 @@
 
 Casi todo el contenido está en dos archivos:
 
-- `src/components/sites/solyhogar/datos.ts`: datos de contacto, inmuebles, equipo, barrio y datos legales.
+- `src/components/sites/solyhogar/datos.ts`: datos de contacto, inmuebles, equipo y datos legales.
 - `src/components/sites/solyhogar/noticias.ts`: noticias y artículos.
 
 ## Añadir un inmueble

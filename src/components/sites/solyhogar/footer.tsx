@@ -18,7 +18,6 @@ export function Footer() {
           <ul className="mt-2 space-y-1.5 text-cream/55">
             <li><Link href="/quienes-somos" className="hover:text-gold">Quiénes somos</Link></li>
             <li><Link href="/servicios" className="hover:text-gold">Nuestros servicios</Link></li>
-            <li><Link href="/nuestro-barrio" className="hover:text-gold">Nuestro barrio</Link></li>
             <li><Link href="/trabaja-con-nosotros" className="hover:text-gold">Trabaja con nosotros</Link></li>
           </ul>
         </div>

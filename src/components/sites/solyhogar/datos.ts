@@ -25,13 +25,6 @@ export const equipo: { nombre: string; cargo: string; foto?: string }[] = [
   { nombre: datos.fundador, cargo: "Fundador", foto: "/sites/solyhogar/fundador.jpg" },
 ];
 
-// Página "Nuestro barrio".
-export const barrio: { nombre: string; texto: string; servicios: ServicioCercano[] } = {
-  nombre: "", // "La Rubia", "Parquesol"...
-  texto: "",
-  servicios: [],
-};
-
 // Datos para las páginas legales (aviso legal, privacidad y cookies).
 export const legal = {
   titular: "", // nombre de la persona o razón social

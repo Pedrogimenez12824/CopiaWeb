@@ -19,18 +19,25 @@ export const datos = {
   email: "",
 };
 
+export const tiposInmueble = ["Piso", "Casa", "Ático", "Dúplex", "Local", "Garaje", "Trastero", "Terreno"] as const;
+export type TipoInmueble = (typeof tiposInmueble)[number];
+
 export type Inmueble = {
-  titulo: string; // "Piso en venta"
-  zona: string;
-  precio: string; // "149.000 €"
-  imagen?: string; // ruta en /public, p. ej. "/sites/solyhogar/inmuebles/piso-1.jpg"
-  dormitorios?: number;
+  id: string; // único, sin espacios: "piso-centro-1"
+  operacion: "venta" | "alquiler";
+  tipo: TipoInmueble;
+  zona: string; // "Valladolid, Parquesol"
+  precio: number; // en euros, sin puntos: 149000 (en alquiler, al mes)
+  precioAnterior?: number; // si ha bajado de precio
   metros?: number;
+  dormitorios?: number;
   banos?: number;
-  url?: string;
+  imagen?: string; // ruta en /public, p. ej. "/sites/solyhogar/inmuebles/piso-1.jpg"
+  url?: string; // enlace a la ficha, si la hay
 };
 
-// Inmuebles destacados. Mientras esté vacío se muestran huecos de "Próximamente".
+// Inmuebles. El primero de la lista es el más reciente.
+// Mientras esté vacío, la portada muestra huecos de "Próximamente" y el listado un aviso.
 export const inmuebles: Inmueble[] = [];
 
 export const valores = [
@@ -56,7 +63,7 @@ export const servicios = [
   {
     titulo: "Comprar tu vivienda",
     texto: "Buscamos contigo la casa que encaja con lo que necesitas y con tu presupuesto.",
-    enlace: "#inmuebles",
+    enlace: "/inmuebles",
     cta: "Ver inmuebles",
   },
   {

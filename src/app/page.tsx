@@ -1,7 +1,6 @@
+import Link from "next/link";
 import Image from "next/image";
 import {
-  Bath,
-  BedDouble,
   ChartNoAxesColumnIncreasing,
   Clock,
   Handshake,
@@ -12,24 +11,25 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Ruler,
   Tag,
 } from "lucide-react";
 import { ContactForm } from "@/components/sites/solyhogar/contact-form";
 import { datos, inmuebles, orPendiente, servicios, valores } from "@/components/sites/solyhogar/datos";
 import { Header } from "@/components/sites/solyhogar/header";
-import { InstagramIcon, Logo, LogoMark, LogoStacked } from "@/components/sites/solyhogar/logo";
+import { BarraInferior, Footer } from "@/components/sites/solyhogar/footer";
+import { InmuebleCard } from "@/components/sites/solyhogar/inmueble-card";
+import { InstagramIcon, LogoMark, LogoStacked } from "@/components/sites/solyhogar/logo";
 
 const iconosValores = [Handshake, House, ChartNoAxesColumnIncreasing, Heart];
 
 function BotonContorno({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <a
+    <Link
       href={href}
       className="inline-flex h-10 items-center rounded-full border-2 border-gold px-6 text-xs font-semibold tracking-wider text-gold transition hover:bg-gold hover:text-ink"
     >
       {children}
-    </a>
+    </Link>
   );
 }
 
@@ -71,7 +71,7 @@ function Accesos() {
       Icono: KeyRound,
       titulo: "Ver los inmuebles de nuestra agencia",
       texto: "¿Quieres comprar o alquilar? Consulta aquí los pisos, casas y más que tenemos disponibles. ¡Te ayudamos a estrenar tu nuevo hogar!",
-      enlace: "#inmuebles",
+      enlace: "/inmuebles",
       cta: "- Ver inmuebles",
     },
     {
@@ -130,26 +130,14 @@ function Inmuebles() {
                 </div>
               </div>
             ))
-          : inmuebles.map((p) => (
-              <a key={p.titulo + p.precio} href={p.url ?? "#contacto"} className="group overflow-hidden rounded-[20px] bg-ink-2 shadow-lg ring-1 ring-gold/15 transition hover:ring-gold/50">
-                <div className="relative h-[230px] bg-ink">
-                  {p.imagen && <Image src={p.imagen} alt={p.titulo} fill className="object-cover" sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" />}
-                </div>
-                <div className="p-[10px] pb-5">
-                  <p className="text-2xl font-bold text-gold">{p.precio}</p>
-                  <p className="mt-1 text-lg font-bold text-cream">{p.titulo}</p>
-                  <p className="text-sm text-cream/60">{p.zona}</p>
-                  <p className="mt-3 flex flex-wrap gap-4 text-xs font-bold text-cream/80">
-                    {p.dormitorios != null && <span className="flex items-center gap-1"><BedDouble className="size-4 text-gold" />{p.dormitorios} dorm.</span>}
-                    {p.metros != null && <span className="flex items-center gap-1"><Ruler className="size-4 text-gold" />{p.metros} m2</span>}
-                    {p.banos != null && <span className="flex items-center gap-1"><Bath className="size-4 text-gold" />{p.banos} baño{p.banos === 1 ? "" : "s"}</span>}
-                  </p>
-                </div>
-              </a>
-            ))}
+          : inmuebles.slice(0, 4).map((p) => <InmuebleCard key={p.id} inmueble={p} />)}
       </div>
       <div className="mt-16 flex justify-center">
-        <BotonContorno href="#contacto">Pregúntanos por inmuebles</BotonContorno>
+        {huecos ? (
+          <BotonContorno href="/#contacto">Pregúntanos por inmuebles</BotonContorno>
+        ) : (
+          <BotonContorno href="/inmuebles">Ver todos los inmuebles</BotonContorno>
+        )}
       </div>
     </section>
   );
@@ -164,9 +152,9 @@ function Banner() {
           <p className="font-brand text-3xl font-semibold text-cream sm:text-[2.6rem]">
             ¿Buscas tu <span className="font-script text-5xl font-normal text-gold sm:text-6xl">próximo hogar</span>?
           </p>
-          <a href="#inmuebles" className="inline-flex h-10 items-center rounded-full bg-cream px-6 text-xs font-semibold tracking-wider text-ink transition hover:bg-gold">
+          <Link href="/inmuebles" className="inline-flex h-10 items-center rounded-full bg-cream px-6 text-xs font-semibold tracking-wider text-ink transition hover:bg-gold">
             Ver inmuebles
-          </a>
+          </Link>
         </div>
       </div>
     </section>
@@ -304,81 +292,6 @@ function Contacto() {
         </div>
       </div>
     </section>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="bg-ink">
-      <div className="mx-auto grid max-w-[1440px] gap-10 px-6 py-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.4fr] lg:px-8">
-        <div className="flex flex-col items-start gap-5">
-          <Logo size="md" />
-          <a href={datos.instagramUrl} target="_blank" rel="noreferrer" className="rounded-full border border-cream/40 px-4 py-1.5 text-sm text-cream/80 hover:border-gold hover:text-gold">
-            Síguenos en Instagram
-          </a>
-        </div>
-        <div className="text-sm">
-          <p className="font-bold uppercase text-cream">Sol &amp; Hogar</p>
-          <ul className="mt-2 space-y-1.5 text-cream/55">
-            <li><a href="#nosotros" className="hover:text-gold">Quiénes somos</a></li>
-            <li><a href="#inmuebles" className="hover:text-gold">Inmuebles en venta</a></li>
-            <li><a href="#servicios" className="hover:text-gold">Servicios</a></li>
-            <li><a href="#valoracion" className="hover:text-gold">Valoración gratuita</a></li>
-          </ul>
-        </div>
-        <div className="text-sm">
-          <p className="font-bold uppercase text-cream">Contactos</p>
-          <a href={datos.instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram" className="mt-2 inline-block text-cream hover:text-gold">
-            <InstagramIcon className="size-5" />
-          </a>
-          <p className="mt-2 text-cream/55">@{datos.instagramUsuario}</p>
-        </div>
-        <div className="flex gap-3 text-sm">
-          <LogoMark className="mt-1 w-7 shrink-0" />
-          <div>
-            <p className="text-cream/80">Inmobiliaria</p>
-            <p className="font-bold uppercase text-cream">Sol &amp; Hogar</p>
-            <p className="mt-3 text-cream/55"><span className="font-bold text-cream">Telf.:</span> {orPendiente(datos.telefono)}</p>
-            <p className="text-cream/55"><span className="font-bold text-cream">Email:</span> {orPendiente(datos.email)}</p>
-          </div>
-        </div>
-      </div>
-      <div className="bg-ink-3 px-4 py-4 text-center text-[0.7rem] font-semibold text-cream/70">
-        © {new Date().getFullYear()} Sol &amp; Hogar Inmobiliaria · Más que una inmobiliaria, tu hogar.
-        <br />
-        Política de privacidad | Aviso legal | Política de cookies
-      </div>
-    </footer>
-  );
-}
-
-function BarraInferior() {
-  return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-gold/25 bg-ink/95 backdrop-blur">
-      <div className="mx-auto flex h-[60px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:h-[64px] sm:px-6">
-        <div className="hidden items-center gap-3 md:flex">
-          <span className="grid size-[46px] place-items-center rounded-lg border border-gold/40">
-            <LogoMark className="w-8" />
-          </span>
-          <div className="text-xs leading-snug text-cream/75">
-            <p>Inmobiliaria</p>
-            <p className="font-bold text-cream">Sol &amp; Hogar</p>
-            <p>{orPendiente(datos.direccion)}</p>
-          </div>
-          <div className="ml-6 hidden space-y-0.5 border-l border-white/15 pl-6 text-xs font-bold text-cream/85 lg:block">
-            <p className="flex items-center gap-1.5"><Phone className="size-3.5 text-gold" />{orPendiente(datos.telefono)}</p>
-            <p className="flex items-center gap-1.5"><Mail className="size-3.5 text-gold" />{orPendiente(datos.email)}</p>
-            <p className="flex items-center gap-1.5"><InstagramIcon className="size-3.5 text-gold" />@{datos.instagramUsuario}</p>
-          </div>
-        </div>
-        <div className="flex w-full items-center justify-between gap-6 md:w-auto md:justify-end md:gap-12">
-          <a href="#valoracion" className="text-sm font-bold text-gold hover:text-gold-light sm:text-base">vender casa</a>
-          <a href="#contacto" className="inline-flex h-10 items-center gap-2 rounded-full border-2 border-gold/80 px-4 text-xs font-semibold tracking-wide text-cream transition hover:bg-gold hover:text-ink sm:px-5">
-            <Mail className="size-4" />Contacta con nosotros
-          </a>
-        </div>
-      </div>
-    </div>
   );
 }
 

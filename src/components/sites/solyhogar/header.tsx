@@ -1,15 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Mail, Menu, X } from "lucide-react";
 import { datos } from "./datos";
 import { InstagramIcon, Logo } from "./logo";
 
 const links = [
-  { href: "#inmuebles", label: "Inmuebles en venta" },
-  { href: "#nosotros", label: "Quiénes somos" },
-  { href: "#servicios", label: "Servicios" },
-  { href: "#valoracion", label: "Valoración gratis" },
+  { href: "/inmuebles", label: "Inmuebles en venta" },
+  { href: "/#nosotros", label: "Quiénes somos" },
+  { href: "/#servicios", label: "Servicios" },
+  { href: "/#valoracion", label: "Valoración gratis" },
 ];
 
 export function Header() {
@@ -18,28 +19,28 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-t-[3px] border-gold bg-ink/95 backdrop-blur">
       <div className="mx-auto flex h-[66px] max-w-[1440px] items-center justify-between px-4 lg:px-4">
-        <a href="#inicio" aria-label="Sol & Hogar Inmobiliaria, inicio">
+        <Link href="/" aria-label="Sol & Hogar Inmobiliaria, inicio">
           <Logo size="sm" className="sm:hidden" />
           <Logo size="md" className="hidden sm:inline-flex" />
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Principal">
           {links.map((l) => (
-            <a
+            <Link
               key={l.href}
               href={l.href}
               className="text-[0.9rem] font-semibold text-cream/85 transition-colors hover:text-gold"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
-          <a
-            href="#contacto"
+          <Link
+            href="/#contacto"
             className="flex items-center gap-2 text-[0.9rem] font-semibold text-gold transition-colors hover:text-gold-light"
           >
             <Mail className="size-4" />
             Contacta con nosotros
-          </a>
+          </Link>
           <a
             href={datos.instagramUrl}
             target="_blank"
@@ -64,15 +65,15 @@ export function Header() {
 
       {open && (
         <nav className="border-t border-gold/20 bg-ink px-4 pb-6 lg:hidden" aria-label="Móvil">
-          {[...links, { href: "#contacto", label: "Contacta con nosotros" }].map((l) => (
-            <a
+          {[...links, { href: "/#contacto", label: "Contacta con nosotros" }].map((l) => (
+            <Link
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
               className="block border-b border-white/5 py-4 text-base font-semibold text-cream/90"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
           <a
             href={datos.instagramUrl}

@@ -10,7 +10,7 @@ export default function ContactoPage() {
   return (
     <Pagina>
       <Cabecera antetitulo="Contacto" titulo="Hablemos de tu próximo hogar" texto="Escríbenos, llámanos o ven a vernos. Te respondemos lo antes posible." />
-      <Contacto id="formulario" />
+      <Contacto id="formulario" intro={false} />
     </Pagina>
   );
 }

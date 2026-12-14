@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils";
 import { datos, tiposInmueble } from "./datos";
 
 export const estiloCampo =
-  "h-[38px] w-full rounded-lg border border-white/10 bg-white/[0.06] px-3 text-sm text-cream outline-none transition focus:border-gold focus:bg-white/[0.09]";
-const estiloEtiqueta = "mb-1.5 block text-xs text-cream/75";
+  "h-11 w-full rounded-[2px] border border-white/15 bg-white/[0.03] px-3.5 text-[0.95rem] text-cream outline-none transition placeholder:text-cream/35 focus:border-gold focus:bg-white/[0.05]";
+const estiloEtiqueta = "mb-2 block text-[0.68rem] font-medium uppercase tracking-[0.16em] text-cream/60";
 
 // Mientras la web no tenga servidor de correo, los formularios abren el correo del visitante
 // con el mensaje ya escrito, dirigido a datos.email.
@@ -112,14 +112,14 @@ function Enviar({ aviso, ancho = "sm:w-[210px]" }: { aviso: string | null; ancho
       <button
         type="submit"
         className={cn(
-          "ml-auto h-[40px] w-full rounded-full bg-gold text-sm font-bold tracking-wider text-ink transition hover:bg-gold-light",
+          "ml-auto h-12 w-full rounded-[2px] bg-gold text-[0.75rem] font-medium uppercase tracking-[0.2em] text-ink transition hover:bg-gold-light",
           ancho,
         )}
       >
         ENVIAR
       </button>
       {aviso && (
-        <p role="status" className="rounded-lg border border-gold/30 bg-gold/10 p-3 text-sm text-cream">
+        <p role="status" className="rounded-[2px] border border-gold/30 bg-gold/10 p-3 text-sm text-cream">
           {aviso}
         </p>
       )}
@@ -140,7 +140,7 @@ export function ContactForm({ titulo = "Contacta" }: { titulo?: string }) {
   const { onSubmit, aviso } = useEnvio("Contacto desde la web");
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-4">
-      <h3 className="text-lg font-bold text-cream">{titulo}</h3>
+      <h3 className="font-brand text-[1.9rem] font-medium leading-tight text-cream">{titulo}</h3>
       <div className="grid gap-4 sm:grid-cols-2 sm:gap-x-8">
         <Campo id="nombre" etiqueta="Nombre" requerido autoComplete="given-name" />
         <Campo id="apellidos" etiqueta="Apellidos" autoComplete="family-name" />
@@ -158,7 +158,7 @@ export function PideInfoForm({ referencia }: { referencia: string }) {
   const { onSubmit, aviso } = useEnvio(`Información sobre el inmueble ${referencia}`);
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-4">
-      <h2 className="text-lg font-bold text-cream">Pide más información</h2>
+      <h2 className="font-brand text-[1.75rem] font-medium leading-tight text-cream">Pide más información</h2>
       <Campo id="nombre" etiqueta="Nombre" requerido autoComplete="given-name" />
       <Campo id="apellidos" etiqueta="Apellidos" autoComplete="family-name" />
       <Campo id="email" etiqueta="Email" tipo="email" requerido autoComplete="email" />

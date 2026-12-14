@@ -9,17 +9,37 @@ import { ContactForm } from "./formularios";
 import { Header } from "./header";
 import { InstagramIcon, LogoMark } from "./logo";
 
+const estiloBoton =
+  "inline-flex h-12 items-center justify-center gap-2 rounded-[2px] px-7 text-[0.75rem] font-medium uppercase tracking-[0.2em] transition-colors";
+
 export function BotonContorno({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
   return (
-    <Link
-      href={href}
-      className={cn(
-        "inline-flex h-10 items-center rounded-full border-2 border-gold px-6 text-xs font-semibold tracking-wider text-gold transition hover:bg-gold hover:text-ink",
-        className,
-      )}
-    >
+    <Link href={href} className={cn(estiloBoton, "border border-gold/70 text-gold hover:border-gold hover:bg-gold hover:text-ink", className)}>
       {children}
     </Link>
+  );
+}
+
+export function BotonLleno({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
+  return (
+    <Link href={href} className={cn(estiloBoton, "bg-gold text-ink hover:bg-gold-light", className)}>
+      {children}
+    </Link>
+  );
+}
+
+export function Antetitulo({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <p className={cn("flex items-center gap-3 text-[0.7rem] font-medium uppercase tracking-[0.3em] text-gold", className)}>
+      <span className="h-px w-8 bg-gold/70" aria-hidden="true" />
+      {children}
+    </p>
+  );
+}
+
+export function TituloSeccion({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <h2 className={cn("mt-4 font-brand text-[2.2rem] font-medium leading-[1.1] text-cream sm:text-[2.9rem]", className)}>{children}</h2>
   );
 }
 
@@ -38,12 +58,12 @@ export function Pagina({ children }: { children: ReactNode }) {
 
 export function Cabecera({ antetitulo, titulo, texto, children }: { antetitulo?: string; titulo: string; texto?: ReactNode; children?: ReactNode }) {
   return (
-    <section className="relative isolate overflow-hidden bg-ink px-4 pb-14 pt-16 sm:px-[45px] sm:pb-20 sm:pt-24">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_20%,rgba(201,164,108,0.18),transparent_55%)]" />
+    <section className="relative isolate overflow-hidden border-b border-gold/15 bg-ink px-4 pb-16 pt-16 sm:px-[45px] sm:pb-24 sm:pt-24">
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_15%_0%,rgba(201,164,108,0.12),transparent_55%)]" />
       <div className="mx-auto max-w-[1350px]">
-        {antetitulo && <p className="text-xs font-bold tracking-[0.3em] text-gold">{antetitulo.toUpperCase()}</p>}
-        <h1 className="mt-3 max-w-3xl font-brand text-4xl font-semibold leading-tight text-balance text-cream sm:text-6xl">{titulo}</h1>
-        {texto && <div className="mt-5 max-w-2xl text-[1.05rem] leading-relaxed text-cream/75">{texto}</div>}
+        {antetitulo && <Antetitulo>{antetitulo}</Antetitulo>}
+        <h1 className="mt-5 max-w-3xl font-brand text-[2.6rem] font-medium leading-[1.05] text-balance text-cream sm:text-[4rem]">{titulo}</h1>
+        {texto && <div className="mt-6 max-w-2xl text-[1.05rem] font-light leading-[1.8] text-cream/75">{texto}</div>}
         {children}
       </div>
     </section>
@@ -68,7 +88,7 @@ export function enlaceMapa(): string | null {
 export function ListaContacto({ className }: { className?: string }) {
   const mapa = enlaceMapa();
   return (
-    <ul className={cn("flex flex-col justify-center gap-5 rounded-xl bg-white/[0.04] p-6", className)}>
+    <ul className={cn("flex flex-col justify-center gap-5 rounded-[2px] border border-gold/15 p-6", className)}>
       <DatoContacto Icono={MapPin}>
         {orPendiente(datos.direccion)}
         {mapa && (
@@ -104,20 +124,22 @@ export function ListaContacto({ className }: { className?: string }) {
 }
 
 export function Equipo({ tamano = "md" }: { tamano?: "sm" | "md" | "lg" }) {
-  const foto = { sm: "size-[64px]", md: "size-[90px]", lg: "size-[160px]" }[tamano];
+  const foto = { sm: "size-[56px]", md: "size-[72px]", lg: "size-[120px]" }[tamano];
   return (
     <div className="flex flex-wrap gap-10">
       {equipo.map((m, i) => (
-        <div key={i} className="flex flex-col items-center text-center">
-          <div className={cn("relative overflow-hidden rounded-full bg-ink ring-2 ring-gold/50", foto)}>
+        <div key={i} className="flex items-center gap-4">
+          <div className={cn("relative shrink-0 overflow-hidden rounded-full bg-ink ring-1 ring-gold/40 ring-offset-4 ring-offset-ink-2", foto)}>
             {m.foto ? (
               <Image src={m.foto} alt={m.nombre || m.cargo} fill className="object-cover object-top" sizes="160px" />
             ) : (
               <LogoMark className="absolute inset-0 m-auto w-1/2 opacity-50" />
             )}
           </div>
-          {m.nombre && <p className="mt-2 text-sm text-cream/85">{m.nombre}</p>}
-          <p className="mt-1 text-xs font-bold tracking-wider text-gold">{m.cargo.toUpperCase()}</p>
+          <div>
+            {m.nombre && <p className="font-brand text-xl font-medium text-cream">{m.nombre}</p>}
+            <p className="mt-0.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-gold">{m.cargo}</p>
+          </div>
         </div>
       ))}
     </div>
@@ -126,15 +148,15 @@ export function Equipo({ tamano = "md" }: { tamano?: "sm" | "md" | "lg" }) {
 
 export function TarjetaAgencia() {
   return (
-    <div className="rounded-lg bg-ink-2 p-6 ring-1 ring-gold/15">
+    <div className="rounded-[2px] border border-gold/15 bg-ink-2 p-6">
       <div className="flex items-center gap-4">
-        <span className="grid size-[50px] shrink-0 place-items-center rounded-lg border border-gold/40 bg-ink">
+        <span className="grid size-[50px] shrink-0 place-items-center rounded-[2px] border border-gold/40 bg-ink">
           <LogoMark className="w-9" />
         </span>
         <p className="text-sm font-bold text-cream">Sol &amp; Hogar Inmobiliaria</p>
       </div>
       <ListaContacto className="mt-5 p-5" />
-      <h3 className="mt-6 text-base font-bold text-cream">Nuestro equipo</h3>
+      <h3 className="mt-8 text-[0.68rem] font-medium uppercase tracking-[0.3em] text-cream/50">Nuestro equipo</h3>
       <div className="mt-4">
         <Equipo tamano="sm" />
       </div>
@@ -144,16 +166,21 @@ export function TarjetaAgencia() {
 
 export function Contacto({ id = "contacto" }: { id?: string }) {
   return (
-    <section id={id} className="scroll-mt-16 border-t border-gold/15 bg-ink px-4 py-20 sm:px-[45px] sm:py-24">
-      <div className="mx-auto grid max-w-[1350px] gap-14 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+    <section id={id} className="scroll-mt-16 bg-ink-2 px-4 py-20 sm:px-[45px] sm:py-28">
+      <div className="mx-auto grid max-w-[1350px] gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <div>
-          <h2 className="font-brand text-[2.1rem] font-semibold leading-tight text-cream sm:text-[2.7rem]">Hablemos</h2>
-          <p className="mt-4 max-w-md text-[1.05rem] leading-relaxed text-cream/75">
-            Cuéntanos si quieres comprar, vender o alquilar y te respondemos lo antes posible.
+          <Antetitulo>Contacto</Antetitulo>
+          <TituloSeccion>Hablemos de tu próxima casa</TituloSeccion>
+          <p className="mt-5 max-w-md font-light leading-[1.8] text-cream/70">
+            Cuéntanos si quieres comprar, vender o alquilar y te respondemos lo antes posible, sin compromiso.
           </p>
-          <ListaContacto className="mt-8 rounded-none bg-transparent p-0" />
+          <ListaContacto className="mt-10 gap-4 rounded-none border-y border-gold/15 bg-transparent px-0 py-8" />
+          <p className="mt-10 text-[0.7rem] font-medium uppercase tracking-[0.3em] text-cream/50">Nuestro equipo</p>
+          <div className="mt-5">
+            <Equipo />
+          </div>
         </div>
-        <div className="lg:border-l lg:border-gold/15 lg:pl-20">
+        <div className="rounded-[2px] border border-gold/15 bg-ink p-6 sm:p-10">
           <ContactForm titulo="Escríbenos" />
         </div>
       </div>

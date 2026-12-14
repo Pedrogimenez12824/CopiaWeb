@@ -111,7 +111,7 @@ function RangoDoble({
 }
 
 const selectCls =
-  "h-10 rounded-lg border border-white/10 bg-white/[0.06] px-3 text-sm text-cream outline-none focus:border-gold [&>option]:bg-ink";
+  "h-10 rounded-[2px] border border-white/10 bg-white/[0.06] px-3 text-sm text-cream outline-none focus:border-gold [&>option]:bg-ink";
 
 export function Listado({ inmuebles }: { inmuebles: Inmueble[] }) {
   // Permite enlaces ya filtrados, p. ej. /inmuebles?tipo=Casa o /inmuebles?operacion=alquiler
@@ -198,15 +198,15 @@ export function Listado({ inmuebles }: { inmuebles: Inmueble[] }) {
 
   if (inmuebles.length === 0) {
     return (
-      <div className="mx-auto mt-10 flex max-w-xl flex-col items-center rounded-lg border border-dashed border-gold/30 bg-ink-2 px-6 py-14 text-center">
-        <p className="font-brand text-3xl font-semibold text-cream">Muy pronto, nuevos inmuebles</p>
-        <p className="mt-3 text-cream/70">
+      <div className="mx-auto mt-12 flex max-w-xl flex-col items-center border-y border-gold/20 px-6 py-16 text-center">
+        <p className="font-brand text-[2.2rem] font-medium text-cream">Muy pronto, nuevos inmuebles</p>
+        <p className="mt-4 font-light leading-[1.8] text-cream/70">
           Estamos preparando nuestra cartera. Si buscas algo concreto, cuéntanoslo y te avisamos en cuanto
           entre.
         </p>
         <Link
-          href="/#contacto"
-          className="mt-6 inline-flex h-10 items-center rounded-full border-2 border-gold px-6 text-xs font-semibold tracking-wider text-gold transition hover:bg-gold hover:text-ink"
+          href="/contacto"
+          className="mt-8 inline-flex h-12 items-center rounded-[2px] border border-gold/70 px-7 text-[0.75rem] font-medium uppercase tracking-[0.2em] text-gold transition hover:bg-gold hover:text-ink"
         >
           Cuéntanos qué buscas
         </Link>
@@ -289,7 +289,7 @@ export function Listado({ inmuebles }: { inmuebles: Inmueble[] }) {
             type="button"
             onClick={limpiar}
             disabled={!hayFiltros}
-            className="h-9 shrink-0 rounded-full border-2 border-gold/80 px-6 text-xs font-semibold text-cream transition enabled:hover:bg-gold enabled:hover:text-ink disabled:opacity-40"
+            className="h-10 shrink-0 rounded-[2px] border border-gold/60 px-6 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-gold transition enabled:hover:bg-gold enabled:hover:text-ink disabled:opacity-40"
           >
             Limpiar filtros
           </button>
@@ -325,7 +325,7 @@ export function Listado({ inmuebles }: { inmuebles: Inmueble[] }) {
           ))}
         </div>
       ) : (
-        <div className="mt-8 rounded-lg bg-ink-2 px-6 py-12 text-center ring-1 ring-gold/15">
+        <div className="mt-8 rounded-[2px] bg-ink-2 px-6 py-12 text-center border border-gold/15">
           <p className="text-lg font-semibold text-cream">Ningún inmueble coincide con estos filtros.</p>
           <button type="button" onClick={limpiar} className="mt-3 font-semibold text-gold hover:text-gold-light">
             Limpiar filtros
@@ -335,7 +335,7 @@ export function Listado({ inmuebles }: { inmuebles: Inmueble[] }) {
 
       {paginas > 1 && (
         <nav className="mt-12 flex justify-center" aria-label="Páginas">
-          <ul className="flex overflow-hidden rounded-lg border border-white/15">
+          <ul className="flex overflow-hidden rounded-[2px] border border-white/15">
             {Array.from({ length: paginas }, (_, i) => i + 1).map((n) => (
               <li key={n}>
                 <button

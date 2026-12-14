@@ -34,7 +34,7 @@ function Datos({ p, className }: { p: Inmueble; className?: string }) {
         <span className="flex items-center gap-1"><BedDouble className="size-4 text-gold" />{p.dormitorios} dormitorio{p.dormitorios === 1 ? "" : "s"}</span>
       )}
       {p.metros != null && (
-        <span className="flex items-center gap-1"><Ruler className="size-4 text-gold" />{p.metros} m2</span>
+        <span className="flex items-center gap-1"><Ruler className="size-4 text-gold" />{p.metros} m²</span>
       )}
       {p.banos != null && (
         <span className="flex items-center gap-1"><Bath className="size-4 text-gold" />{p.banos} baño{p.banos === 1 ? "" : "s"}</span>
@@ -45,8 +45,8 @@ function Datos({ p, className }: { p: Inmueble; className?: string }) {
 
 function Caja({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-lg bg-ink-2 p-6 ring-1 ring-gold/15 sm:p-7">
-      <h2 className="mb-4 text-lg font-bold text-cream">{titulo}</h2>
+    <section className="rounded-[2px] bg-ink-2 p-6 border border-gold/15 sm:p-7">
+      <h2 className="mb-5 font-brand text-[1.75rem] font-medium leading-tight text-cream">{titulo}</h2>
       {children}
     </section>
   );
@@ -103,8 +103,8 @@ function Servicios({ lista }: { lista: NonNullable<Inmueble["serviciosCercanos"]
     <div className="grid gap-6 sm:grid-cols-2">
       {grupos.map((g) => (
         <div key={g}>
-          <h3 className="mb-2 text-sm font-bold text-gold">{g}</h3>
-          <ul className="divide-y divide-white/5 rounded-lg bg-white/[0.03] text-sm">
+          <h3 className="mb-3 text-[0.68rem] font-medium uppercase tracking-[0.25em] text-gold">{g}</h3>
+          <ul className="divide-y divide-white/5 rounded-[2px] bg-white/[0.03] text-sm">
             {lista.filter((s) => s.categoria === g).map((s) => (
               <li key={s.nombre} className="flex justify-between gap-4 px-3 py-2">
                 <span className="text-cream/85">{s.nombre}</span>
@@ -143,9 +143,9 @@ export default async function FichaInmueble({ params }: { params: Promise<{ id: 
               <Galeria fotos={p.fotos ?? []} titulo={titulo} />
 
               {/* Resumen */}
-              <div className="relative flex flex-col gap-4 rounded-lg bg-ink-2 p-5 ring-1 ring-gold/15 sm:flex-row sm:items-center sm:justify-between">
+              <div className="relative flex flex-col gap-4 rounded-[2px] bg-ink-2 p-5 border border-gold/15 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="text-3xl font-bold text-gold">{formatoPrecio(p.precio, p.operacion)}</p>
+                  <p className="font-brand text-[2.4rem] font-semibold leading-none text-gold-light">{formatoPrecio(p.precio, p.operacion)}</p>
                   {p.precioAnterior && p.precioAnterior > p.precio && (
                     <p className="text-sm text-cream/60">
                       <span className="line-through">{formatoPrecio(p.precioAnterior, p.operacion)}</span>{" "}
@@ -157,7 +157,7 @@ export default async function FichaInmueble({ params }: { params: Promise<{ id: 
                   <Datos p={p} className="mt-2" />
                 </div>
                 <div className="min-w-0 border-t border-white/10 pt-4 sm:flex-1 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
-                  <h1 className="text-xl font-bold text-cream">{titulo}</h1>
+                  <h1 className="font-brand text-[2rem] font-medium leading-tight text-cream">{titulo}</h1>
                   <p className="text-sm text-cream/65">{p.zona}</p>
                 </div>
                 <div className="absolute right-3 top-3 sm:static">
@@ -187,7 +187,7 @@ export default async function FichaInmueble({ params }: { params: Promise<{ id: 
                       </div>
                     ))}
                   </dl>
-                  <div className="h-fit rounded-xl bg-gold/10 p-4 text-sm ring-1 ring-gold/25">
+                  <div className="h-fit rounded-[2px] bg-gold/10 p-4 text-sm ring-1 ring-gold/25">
                     <div className="flex justify-between"><span className="text-cream/70">Precio</span><span className="font-bold text-cream">{formatoPrecio(p.precio, p.operacion)}</span></div>
                     {p.metros ? (
                       <div className="mt-2 flex justify-between"><span className="text-cream/70">Precio por m²</span><span className="font-bold text-cream">{formatoPrecio(Math.round(p.precio / p.metros))}</span></div>
@@ -200,7 +200,7 @@ export default async function FichaInmueble({ params }: { params: Promise<{ id: 
                 <Caja titulo="Otras características">
                   <ul className="flex flex-wrap gap-2">
                     {p.extras.map((e) => (
-                      <li key={e} className="rounded-lg bg-white/[0.06] px-3 py-1.5 text-sm text-cream/85">{e}</li>
+                      <li key={e} className="rounded-[2px] bg-white/[0.06] px-3 py-1.5 text-sm text-cream/85">{e}</li>
                     ))}
                   </ul>
                 </Caja>
@@ -222,7 +222,7 @@ export default async function FichaInmueble({ params }: { params: Promise<{ id: 
             </div>
 
             <aside className="flex flex-col gap-6">
-              <div className="rounded-lg bg-ink-2 p-6 ring-1 ring-gold/15">
+              <div className="rounded-[2px] bg-ink-2 p-6 border border-gold/15">
                 <PideInfoForm referencia={referencia} />
               </div>
               {p.operacion === "venta" && <Calculadora precio={p.precio} />}
@@ -232,7 +232,7 @@ export default async function FichaInmueble({ params }: { params: Promise<{ id: 
 
           {parecidos.length > 0 && (
             <section className="mt-16">
-              <h2 className="text-2xl font-bold text-cream">También te puede interesar</h2>
+              <h2 className="font-brand text-[2.2rem] font-medium leading-tight text-cream">También te puede interesar</h2>
               <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {parecidos.map((o) => (
                   <InmuebleCard key={o.id} inmueble={o} />

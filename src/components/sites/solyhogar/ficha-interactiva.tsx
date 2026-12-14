@@ -36,7 +36,7 @@ export function Galeria({ fotos, titulo }: { fotos: string[]; titulo: string }) 
 
   if (total === 0) {
     return (
-      <div className="grid aspect-[16/10] w-full place-items-center rounded-lg bg-ink-2 ring-1 ring-gold/15">
+      <div className="grid aspect-[16/10] w-full place-items-center rounded-[2px] bg-ink-2 border border-gold/15">
         <div className="flex flex-col items-center gap-3 text-cream/40">
           <LogoMark className="w-28 opacity-40" />
           <span className="text-sm">Fotos próximamente</span>
@@ -47,7 +47,7 @@ export function Galeria({ fotos, titulo }: { fotos: string[]; titulo: string }) 
 
   return (
     <>
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-ink-2 ring-1 ring-gold/15">
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] bg-ink-2 border border-gold/15">
         <Image src={fotos[actual]} alt={`${titulo}, foto ${actual + 1} de ${total}`} fill priority className="object-cover" sizes="(min-width:1024px) 900px, 100vw" />
         {total > 1 && (
           <>
@@ -59,7 +59,7 @@ export function Galeria({ fotos, titulo }: { fotos: string[]; titulo: string }) 
             </button>
           </>
         )}
-        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 overflow-hidden rounded-xl bg-ink/80 text-xs text-cream backdrop-blur">
+        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 overflow-hidden rounded-[2px] bg-ink/80 text-xs text-cream backdrop-blur">
           <span className="flex flex-col items-center gap-0.5 px-3 py-1.5 text-gold">
             <Camera className="size-4" />
             {actual + 1}/{total}
@@ -79,7 +79,7 @@ export function Galeria({ fotos, titulo }: { fotos: string[]; titulo: string }) 
               type="button"
               onClick={() => setActual(i)}
               aria-label={`Ver foto ${i + 1}`}
-              className={cn("relative h-16 w-24 shrink-0 overflow-hidden rounded-lg ring-2 transition", i === actual ? "ring-gold" : "ring-transparent opacity-60 hover:opacity-100")}
+              className={cn("relative h-16 w-24 shrink-0 overflow-hidden rounded-[2px] ring-2 transition", i === actual ? "ring-gold" : "ring-transparent opacity-60 hover:opacity-100")}
             >
               <Image src={f} alt="" fill className="object-cover" sizes="96px" />
             </button>
@@ -104,7 +104,7 @@ export function Galeria({ fotos, titulo }: { fotos: string[]; titulo: string }) 
                   setActual(i);
                   setTodas(false);
                 }}
-                className="relative aspect-[4/3] overflow-hidden rounded-xl"
+                className="relative aspect-[4/3] overflow-hidden rounded-[2px]"
               >
                 <Image src={f} alt={`${titulo}, foto ${i + 1}`} fill className="object-cover" sizes="(min-width:640px) 50vw, 100vw" />
               </button>
@@ -209,8 +209,8 @@ export function Calculadora({ precio }: { precio: number }) {
   const fila = "grid grid-cols-[1fr_150px] items-center gap-3 text-sm";
 
   return (
-    <div className="rounded-lg bg-ink-2 p-6 ring-1 ring-gold/15">
-      <h2 className="text-lg font-bold text-cream">Calcula tu hipoteca</h2>
+    <div className="rounded-[2px] bg-ink-2 p-6 border border-gold/15">
+      <h2 className="font-brand text-[1.75rem] font-medium leading-tight text-cream">Calcula tu hipoteca</h2>
       <p className="font-brand text-2xl text-gold">Simple y sin compromiso</p>
       <div className="mt-5 flex flex-col gap-3">
         <label className={fila}>

@@ -37,7 +37,7 @@ export default function QuienesSomos() {
                 y cuidarlos al detalle, con un trato directo y personal en cada paso.
               </p>
             </div>
-            <h3 className="mt-10 text-lg font-bold text-gold">Qué hacemos por ti</h3>
+            <h3 className="mt-10 text-[0.7rem] font-medium uppercase tracking-[0.3em] text-gold">Qué hacemos por ti</h3>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {queHacemos.map((t) => (
                 <li key={t} className="flex gap-3 text-[0.98rem] text-cream/80">
@@ -53,7 +53,7 @@ export default function QuienesSomos() {
             </div>
           </div>
           <div className="flex flex-col gap-6">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg ring-1 ring-gold/25">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2px] ring-1 ring-gold/25">
               <Image src="/sites/solyhogar/fundador.jpg" alt="Fundador de Sol & Hogar Inmobiliaria" fill className="object-cover object-top" sizes="(min-width:1024px) 520px, 100vw" />
             </div>
             <ListaContacto />

@@ -35,7 +35,7 @@ function Cuerpo({ bloques }: { bloques: string[] }) {
       return;
     }
     cerrarLista();
-    if (b.startsWith("## ")) salida.push(<h2 key={i} className="pt-4 text-2xl font-bold text-cream">{b.slice(3)}</h2>);
+    if (b.startsWith("## ")) salida.push(<h2 key={i} className="pt-4 font-brand text-[1.9rem] font-medium text-cream">{b.slice(3)}</h2>);
     else salida.push(<p key={i}>{b}</p>);
   });
   cerrarLista();
@@ -60,7 +60,7 @@ export default async function Articulo({ params }: { params: Promise<{ slug: str
           <h1 className="mt-3 font-brand text-4xl font-semibold leading-tight text-balance text-cream sm:text-5xl">{n.titulo}</h1>
           <p className="mt-5 text-lg leading-relaxed text-cream/70">{n.resumen}</p>
           {n.imagen && (
-            <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-lg">
+            <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-[2px]">
               <Image src={n.imagen} alt="" fill className="object-cover" sizes="768px" />
             </div>
           )}
@@ -74,11 +74,11 @@ export default async function Articulo({ params }: { params: Promise<{ slug: str
         </div>
         {otras.length > 0 && (
           <div className="mx-auto mt-16 max-w-[1350px]">
-            <h2 className="text-xl font-bold text-cream">Más noticias</h2>
+            <h2 className="font-brand text-[1.9rem] font-medium text-cream">Más noticias</h2>
             <ul className="mt-4 grid gap-4 md:grid-cols-3">
               {otras.map((o) => (
                 <li key={o.slug}>
-                  <Link href={`/noticias/${o.slug}`} className="block h-full rounded-lg bg-ink-2 p-5 ring-1 ring-gold/15 transition hover:ring-gold/50">
+                  <Link href={`/noticias/${o.slug}`} className="block h-full rounded-[2px] bg-ink-2 p-5 border border-gold/15 transition hover:ring-gold/50">
                     <p className="text-xs text-cream/50">{formatoFecha(o.fecha)}</p>
                     <p className="mt-1 font-bold text-cream">{o.titulo}</p>
                   </Link>

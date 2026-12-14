@@ -109,7 +109,7 @@ export const servicios = [
     titulo: "Acompañamiento completo",
     texto: "Te ayudamos con papeles, notaría y todo el proceso hasta la firma.",
     enlace: "/contacto",
-    cta: "Hablar con nosotros",
+    cta: "Contactar",
   },
 ] as const;
 

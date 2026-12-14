@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Pagina } from "@/components/sites/solyhogar/bloques";
+import { Pagina, Antetitulo } from "@/components/sites/solyhogar/bloques";
 import { datos, inmuebles } from "@/components/sites/solyhogar/datos";
 import { Listado } from "@/components/sites/solyhogar/listado";
 
@@ -14,7 +14,8 @@ export default function InmueblesPage() {
     <Pagina>
       <section className="min-h-[70vh] bg-panel px-4 pb-20 pt-12 sm:px-[30px]">
         <div className="mx-auto max-w-[1380px]">
-          <h1 className="font-brand text-[2rem] font-semibold leading-tight text-cream sm:text-[2.5rem]">
+          <Antetitulo>Nuestra cartera</Antetitulo>
+          <h1 className="mt-4 font-brand text-[2.4rem] font-medium leading-tight text-cream sm:text-[3.2rem]">
             Nuestros inmuebles{datos.ciudad ? ` en ${datos.ciudad}` : ""}
           </h1>
           <Suspense>

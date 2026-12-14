@@ -23,9 +23,12 @@ function activo(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-const filaMovil = "flex items-center justify-between py-4 text-left text-lg font-semibold transition-colors hover:text-gold";
+const filaMovil = "flex items-center justify-between py-4 text-left font-brand text-[1.6rem] font-medium transition-colors hover:text-gold";
 
-const pastilla = "whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.85rem] font-semibold transition-colors 2xl:px-3 2xl:text-[0.9rem]";
+const pastilla =
+  "relative whitespace-nowrap px-2.5 py-2 text-[0.88rem] font-normal transition-colors after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-px after:origin-left after:bg-gold after:transition-transform 2xl:px-3.5 2xl:after:inset-x-3.5";
+const activoCls = "text-gold after:scale-x-100";
+const inactivoCls = "text-cream/80 hover:text-gold after:scale-x-0";
 
 export function Header() {
   const pathname = usePathname();
@@ -97,7 +100,7 @@ export function Header() {
             <Link
               key={l.href}
               href={l.href}
-              className={cn(pastilla, activo(pathname, l.href) ? "bg-gold/15 text-gold" : "text-cream/85 hover:text-gold")}
+              className={cn(pastilla, activo(pathname, l.href) ? activoCls : inactivoCls)}
             >
               {l.label}
             </Link>
@@ -108,13 +111,13 @@ export function Header() {
               type="button"
               aria-expanded={desplegado}
               onClick={() => setDesplegado((v) => !v)}
-              className={cn(pastilla, "flex items-center gap-1", quienesActivo ? "bg-gold/15 text-gold" : "text-cream/85 hover:text-gold")}
+              className={cn(pastilla, "flex items-center gap-1", quienesActivo ? activoCls : inactivoCls)}
             >
               Quiénes somos
               <ChevronDown className={cn("size-4 transition-transform", desplegado && "rotate-180")} />
             </button>
             {desplegado && (
-              <ul className="absolute left-0 top-full mt-2 w-60 overflow-hidden rounded-xl border border-gold/20 bg-ink-2 py-2 shadow-2xl">
+              <ul className="absolute left-0 top-full mt-2 w-60 overflow-hidden rounded-[2px] border border-gold/20 bg-ink-2 py-2 shadow-2xl">
                 {quienesSomos.map((l) => (
                   <li key={l.href}>
                     <Link
@@ -137,7 +140,7 @@ export function Header() {
             <Link
               key={l.href}
               href={l.href}
-              className={cn(pastilla, activo(pathname, l.href) ? "bg-gold/15 text-gold" : "text-cream/85 hover:text-gold")}
+              className={cn(pastilla, activo(pathname, l.href) ? activoCls : inactivoCls)}
             >
               {l.label}
             </Link>
@@ -145,7 +148,7 @@ export function Header() {
           <Link
             href="/contacto"
             className={cn(
-              "flex items-center gap-2 whitespace-nowrap px-2 text-[0.85rem] font-semibold transition-colors hover:text-gold-light 2xl:text-[0.9rem]",
+              "flex items-center gap-2 whitespace-nowrap px-2 text-[0.88rem] font-normal transition-colors hover:text-gold-light",
               activo(pathname, "/contacto") ? "text-gold-light" : "text-gold",
             )}
           >
@@ -157,7 +160,7 @@ export function Header() {
             target="_blank"
             rel="noreferrer"
             aria-label="Instagram"
-            className="grid size-[30px] place-items-center rounded-full border border-gold/40 text-gold transition-colors hover:bg-gold hover:text-ink"
+            className="grid size-[32px] place-items-center border border-gold/40 text-gold transition-colors hover:bg-gold hover:text-ink"
           >
             <InstagramIcon className="size-4" />
           </a>
@@ -213,7 +216,7 @@ export function Header() {
                 Quiénes somos
                 <ChevronDown className="size-5 text-gold transition-transform duration-300 group-aria-expanded:rotate-180" />
               </button>
-              <ul id="menu-quienes" hidden={!quienesMovil} className="mb-3 overflow-hidden rounded-xl border border-gold/15 bg-ink-2">
+              <ul id="menu-quienes" hidden={!quienesMovil} className="mb-3 overflow-hidden rounded-[2px] border border-gold/15 bg-ink-2">
                 {quienesSomos.map((l) => (
                   <li key={l.href}>
                     <Link
@@ -242,7 +245,7 @@ export function Header() {
           <div className="mt-auto pt-8">
             <Link
               href="/contacto"
-              className="flex items-center justify-center gap-2 rounded-full bg-gold px-5 py-3.5 font-bold text-ink transition-colors hover:bg-gold-light"
+              className="flex h-13 items-center justify-center gap-2 rounded-[2px] bg-gold px-5 text-[0.75rem] font-medium uppercase tracking-[0.2em] text-ink transition-colors hover:bg-gold-light"
             >
               <Mail className="size-5" />
               Contacta con nosotros

@@ -19,7 +19,7 @@ export function PaginaLegal({ titulo, children }: { titulo: string; children: Re
       <section className="bg-panel px-4 py-14 sm:px-[45px]">
         <div className="mx-auto max-w-3xl">
           {incompleto && (
-            <p className="mb-8 rounded-lg border border-gold/30 bg-gold/10 p-4 text-sm text-cream">
+            <p className="mb-8 rounded-[2px] border border-gold/30 bg-gold/10 p-4 text-sm text-cream">
               Texto de partida pendiente de completar con los datos del titular y de revisar por un profesional antes de
               publicar la web.
             </p>

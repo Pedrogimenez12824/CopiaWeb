@@ -16,7 +16,7 @@ export default function Valoracion() {
         texto="Conocemos el mercado de la zona y te damos una valoración precisa según las características de tu vivienda. Sin compromiso."
       />
       <section className="bg-ink-2 px-4 py-14 sm:px-[30px]">
-        <div className="mx-auto max-w-[1380px] rounded-[20px] bg-panel px-5 py-10 ring-1 ring-gold/15 sm:px-10 sm:py-14">
+        <div className="mx-auto max-w-[1380px] py-4 sm:py-6">
           <ValoracionForm />
         </div>
       </section>

@@ -26,11 +26,11 @@ export default function QuienesSomos() {
       <section className="bg-panel px-4 py-16 sm:px-[45px] sm:py-20">
         <div className="mx-auto grid max-w-[1350px] items-start gap-12 lg:grid-cols-[1.3fr_1fr]">
           <div>
-            <h2 className="text-2xl font-bold text-cream sm:text-[1.75rem]">Nuestra historia</h2>
+            <h2 className="font-brand text-[2rem] font-semibold leading-tight text-cream sm:text-[2.5rem]">Nuestra historia</h2>
             <div className="mt-5 space-y-5 text-[1.05rem] leading-relaxed text-cream/80">
               <p>
-                Con 23 años dirijo mi propia inmobiliaria, y este es el camino que me trajo hasta aquí: una meta clara y
-                un equipo comprometido para ayudarte a cumplir la tuya.
+                Sol &amp; Hogar nace con una meta clara: que comprar, vender o alquilar una casa sea un proceso sencillo,
+                cercano y sin sorpresas.
               </p>
               <p>
                 En Sol &amp; Hogar apostamos por la calidad por encima de la cantidad. Preferimos llevar pocos inmuebles
@@ -53,7 +53,7 @@ export default function QuienesSomos() {
             </div>
           </div>
           <div className="flex flex-col gap-6">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[20px] ring-1 ring-gold/25">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg ring-1 ring-gold/25">
               <Image src="/sites/solyhogar/fundador.jpg" alt="Fundador de Sol & Hogar Inmobiliaria" fill className="object-cover object-top" sizes="(min-width:1024px) 520px, 100vw" />
             </div>
             <ListaContacto />
@@ -64,7 +64,7 @@ export default function QuienesSomos() {
       <section className="bg-ink-2 px-4 py-16 sm:px-[45px]">
         <div className="mx-auto max-w-[1350px]">
           <p className="text-xs font-bold tracking-[0.3em] text-gold">QUIÉN ES QUIÉN</p>
-          <h2 className="mt-2 text-2xl font-bold text-cream sm:text-[1.75rem]">Nuestro equipo</h2>
+          <h2 className="mt-2 font-brand text-[2rem] font-semibold leading-tight text-cream sm:text-[2.5rem]">Nuestro equipo</h2>
           <div className="mt-8">
             <Equipo tamano="lg" />
           </div>

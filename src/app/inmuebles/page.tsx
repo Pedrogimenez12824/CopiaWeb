@@ -14,7 +14,7 @@ export default function InmueblesPage() {
     <Pagina>
       <section className="min-h-[70vh] bg-panel px-4 pb-20 pt-12 sm:px-[30px]">
         <div className="mx-auto max-w-[1380px]">
-          <h1 className="text-2xl font-bold text-cream sm:text-[1.75rem]">
+          <h1 className="font-brand text-[2rem] font-semibold leading-tight text-cream sm:text-[2.5rem]">
             Nuestros inmuebles{datos.ciudad ? ` en ${datos.ciudad}` : ""}
           </h1>
           <Suspense>

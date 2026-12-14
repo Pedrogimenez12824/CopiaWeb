@@ -60,7 +60,7 @@ export default async function Articulo({ params }: { params: Promise<{ slug: str
           <h1 className="mt-3 font-brand text-4xl font-semibold leading-tight text-balance text-cream sm:text-5xl">{n.titulo}</h1>
           <p className="mt-5 text-lg leading-relaxed text-cream/70">{n.resumen}</p>
           {n.imagen && (
-            <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-[20px]">
+            <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-lg">
               <Image src={n.imagen} alt="" fill className="object-cover" sizes="768px" />
             </div>
           )}
@@ -78,7 +78,7 @@ export default async function Articulo({ params }: { params: Promise<{ slug: str
             <ul className="mt-4 grid gap-4 md:grid-cols-3">
               {otras.map((o) => (
                 <li key={o.slug}>
-                  <Link href={`/noticias/${o.slug}`} className="block h-full rounded-[20px] bg-ink-2 p-5 ring-1 ring-gold/15 transition hover:ring-gold/50">
+                  <Link href={`/noticias/${o.slug}`} className="block h-full rounded-lg bg-ink-2 p-5 ring-1 ring-gold/15 transition hover:ring-gold/50">
                     <p className="text-xs text-cream/50">{formatoFecha(o.fecha)}</p>
                     <p className="mt-1 font-bold text-cream">{o.titulo}</p>
                   </Link>

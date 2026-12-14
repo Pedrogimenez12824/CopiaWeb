@@ -6,7 +6,7 @@ export const datos = {
   subtitulo: "Inmobiliaria",
   eslogan: "Más que una inmobiliaria,",
   esloganScript: "tu hogar.",
-  frase: "23 años, una meta clara y un equipo comprometido para ayudarte a cumplir la tuya.",
+  frase: "Una meta clara y un equipo comprometido para ayudarte a encontrar tu hogar o vender el tuyo.",
   instagramUsuario: "solyhogar.inmobiliaria",
   instagramUrl: "https://www.instagram.com/solyhogar.inmobiliaria/",
   // Por rellenar:

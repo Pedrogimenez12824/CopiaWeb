@@ -18,7 +18,6 @@ export function Footer() {
           <ul className="mt-2 space-y-1.5 text-cream/55">
             <li><Link href="/quienes-somos" className="hover:text-gold">Quiénes somos</Link></li>
             <li><Link href="/servicios" className="hover:text-gold">Nuestros servicios</Link></li>
-            <li><Link href="/trabaja-con-nosotros" className="hover:text-gold">Trabaja con nosotros</Link></li>
           </ul>
         </div>
         <div className="text-sm">
@@ -78,7 +77,7 @@ export function BarraInferior() {
           </div>
         </div>
         <div className="flex w-full items-center justify-between gap-6 md:w-auto md:justify-end md:gap-12">
-          <Link href="/valoracion" className="text-sm font-bold text-gold hover:text-gold-light sm:text-base">vender casa</Link>
+          <Link href="/valoracion" className="text-sm font-bold text-gold hover:text-gold-light sm:text-base">Vender tu casa</Link>
           <Link href="/contacto" className="inline-flex h-10 items-center gap-2 rounded-full border-2 border-gold/80 px-4 text-xs font-semibold tracking-wide text-cream transition hover:bg-gold hover:text-ink sm:px-5">
             <Mail className="size-4" />Contacta con nosotros
           </Link>

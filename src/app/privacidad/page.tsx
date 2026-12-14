@@ -13,7 +13,6 @@ export default function Privacidad() {
       <h2>Qué datos tratamos y para qué</h2>
       <ul>
         <li>Los datos que nos envías en los formularios de contacto, de información sobre un inmueble y de valoración, para responder a tu solicitud y prestarte nuestros servicios inmobiliarios.</li>
-        <li>Los datos y el currículum que nos envías en «Trabaja con nosotros», para valorar tu candidatura.</li>
       </ul>
       <h2>Legitimación</h2>
       <p>
@@ -23,7 +22,7 @@ export default function Privacidad() {
       <h2>Conservación</h2>
       <p>
         Conservamos tus datos mientras sean necesarios para la finalidad para la que se recogieron y durante los plazos
-        legales aplicables. Los currículums se conservan un máximo de un año.
+        legales aplicables.
       </p>
       <h2>Destinatarios</h2>
       <p>No cedemos tus datos a terceros salvo obligación legal o cuando sea necesario para prestar el servicio que nos pides.</p>

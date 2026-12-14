@@ -11,7 +11,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Sol & Hogar Inmobiliaria · Más que una inmobiliaria, tu hogar",
   description:
-    "Sol & Hogar Inmobiliaria: compra, venta y valoración gratuita de viviendas. 23 años, una meta clara y un equipo comprometido para ayudarte a cumplir la tuya.",
+    "Sol & Hogar Inmobiliaria: compra, venta y valoración gratuita de viviendas. Más que una inmobiliaria, tu hogar.",
 };
 
 export default function RootLayout({

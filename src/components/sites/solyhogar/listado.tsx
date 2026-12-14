@@ -198,7 +198,7 @@ export function Listado({ inmuebles }: { inmuebles: Inmueble[] }) {
 
   if (inmuebles.length === 0) {
     return (
-      <div className="mx-auto mt-10 flex max-w-xl flex-col items-center rounded-[20px] border border-dashed border-gold/30 bg-ink-2 px-6 py-14 text-center">
+      <div className="mx-auto mt-10 flex max-w-xl flex-col items-center rounded-lg border border-dashed border-gold/30 bg-ink-2 px-6 py-14 text-center">
         <p className="font-brand text-3xl font-semibold text-cream">Muy pronto, nuevos inmuebles</p>
         <p className="mt-3 text-cream/70">
           Estamos preparando nuestra cartera. Si buscas algo concreto, cuéntanoslo y te avisamos en cuanto
@@ -325,7 +325,7 @@ export function Listado({ inmuebles }: { inmuebles: Inmueble[] }) {
           ))}
         </div>
       ) : (
-        <div className="mt-8 rounded-[20px] bg-ink-2 px-6 py-12 text-center ring-1 ring-gold/15">
+        <div className="mt-8 rounded-lg bg-ink-2 px-6 py-12 text-center ring-1 ring-gold/15">
           <p className="text-lg font-semibold text-cream">Ningún inmueble coincide con estos filtros.</p>
           <button type="button" onClick={limpiar} className="mt-3 font-semibold text-gold hover:text-gold-light">
             Limpiar filtros

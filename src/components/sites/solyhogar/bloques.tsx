@@ -40,7 +40,6 @@ export function Cabecera({ antetitulo, titulo, texto, children }: { antetitulo?:
   return (
     <section className="relative isolate overflow-hidden bg-ink px-4 pb-14 pt-16 sm:px-[45px] sm:pb-20 sm:pt-24">
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_20%,rgba(201,164,108,0.18),transparent_55%)]" />
-      <LogoMark className="absolute -right-20 -top-6 -z-10 w-[420px] opacity-[0.05]" />
       <div className="mx-auto max-w-[1350px]">
         {antetitulo && <p className="text-xs font-bold tracking-[0.3em] text-gold">{antetitulo.toUpperCase()}</p>}
         <h1 className="mt-3 max-w-3xl font-brand text-4xl font-semibold leading-tight text-balance text-cream sm:text-6xl">{titulo}</h1>
@@ -127,7 +126,7 @@ export function Equipo({ tamano = "md" }: { tamano?: "sm" | "md" | "lg" }) {
 
 export function TarjetaAgencia() {
   return (
-    <div className="rounded-[20px] bg-ink-2 p-6 ring-1 ring-gold/15">
+    <div className="rounded-lg bg-ink-2 p-6 ring-1 ring-gold/15">
       <div className="flex items-center gap-4">
         <span className="grid size-[50px] shrink-0 place-items-center rounded-lg border border-gold/40 bg-ink">
           <LogoMark className="w-9" />
@@ -145,31 +144,17 @@ export function TarjetaAgencia() {
 
 export function Contacto({ id = "contacto" }: { id?: string }) {
   return (
-    <section id={id} className="scroll-mt-16 bg-ink-2 px-4 py-12 sm:px-[30px]">
-      <div className="mx-auto grid max-w-[1380px] overflow-hidden rounded-[20px] bg-panel ring-1 ring-gold/15 lg:grid-cols-[1fr_0.75fr]">
-        <div className="border-b border-white/10 p-6 sm:p-8 lg:border-b-0 lg:border-r">
-          <div className="flex items-center gap-4">
-            <span className="grid size-[50px] place-items-center rounded-lg border border-gold/40 bg-ink">
-              <LogoMark className="w-9" />
-            </span>
-            <div className="text-sm leading-snug text-cream/80">
-              <p className="font-bold text-cream">Sol &amp; Hogar Inmobiliaria</p>
-              <p>{orPendiente(datos.direccion)}</p>
-            </div>
-          </div>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <div className="relative min-h-[260px] overflow-hidden rounded-xl ring-1 ring-gold/15">
-              <Image src="/sites/solyhogar/fundador.jpg" alt="Equipo de Sol & Hogar" fill className="object-cover object-top" sizes="(min-width:768px) 340px, 100vw" />
-            </div>
-            <ListaContacto />
-          </div>
-          <h3 className="mt-8 text-lg font-bold text-cream">Nuestro equipo</h3>
-          <div className="mt-4">
-            <Equipo />
-          </div>
+    <section id={id} className="scroll-mt-16 border-t border-gold/15 bg-ink px-4 py-20 sm:px-[45px] sm:py-24">
+      <div className="mx-auto grid max-w-[1350px] gap-14 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+        <div>
+          <h2 className="font-brand text-[2.1rem] font-semibold leading-tight text-cream sm:text-[2.7rem]">Hablemos</h2>
+          <p className="mt-4 max-w-md text-[1.05rem] leading-relaxed text-cream/75">
+            Cuéntanos si quieres comprar, vender o alquilar y te respondemos lo antes posible.
+          </p>
+          <ListaContacto className="mt-8 rounded-none bg-transparent p-0" />
         </div>
-        <div className="p-6 sm:p-8">
-          <ContactForm />
+        <div className="lg:border-l lg:border-gold/15 lg:pl-20">
+          <ContactForm titulo="Escríbenos" />
         </div>
       </div>
     </section>

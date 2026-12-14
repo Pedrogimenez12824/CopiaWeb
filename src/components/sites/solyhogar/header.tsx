@@ -16,7 +16,6 @@ const quienesSomos = [
 const principales = [
   { href: "/inmuebles", label: "Inmuebles en venta" },
   { href: "/valoracion", label: "Valoración de inmuebles" },
-  { href: "/trabaja-con-nosotros", label: "Trabaja con nosotros" },
   { href: "/noticias", label: "Noticias inmobiliarias" },
 ];
 

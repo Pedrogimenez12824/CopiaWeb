@@ -24,7 +24,7 @@ export function InmuebleCard({ inmueble: p }: { inmueble: Inmueble }) {
   return (
     <Link
       href={`/inmuebles/${p.id}`}
-      className="group flex flex-col overflow-hidden rounded-[20px] bg-ink-2 shadow-lg ring-1 ring-gold/15 transition hover:ring-gold/50"
+      className="group flex flex-col overflow-hidden rounded-lg bg-ink-2 shadow-lg ring-1 ring-gold/15 transition hover:ring-gold/50"
     >
       <div className="relative h-[230px] bg-ink">
         {p.fotos?.[0] ? (

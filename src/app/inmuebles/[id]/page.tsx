@@ -45,7 +45,7 @@ function Datos({ p, className }: { p: Inmueble; className?: string }) {
 
 function Caja({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-[20px] bg-ink-2 p-6 ring-1 ring-gold/15 sm:p-7">
+    <section className="rounded-lg bg-ink-2 p-6 ring-1 ring-gold/15 sm:p-7">
       <h2 className="mb-4 text-lg font-bold text-cream">{titulo}</h2>
       {children}
     </section>
@@ -143,7 +143,7 @@ export default async function FichaInmueble({ params }: { params: Promise<{ id: 
               <Galeria fotos={p.fotos ?? []} titulo={titulo} />
 
               {/* Resumen */}
-              <div className="relative flex flex-col gap-4 rounded-[20px] bg-ink-2 p-5 ring-1 ring-gold/15 sm:flex-row sm:items-center sm:justify-between">
+              <div className="relative flex flex-col gap-4 rounded-lg bg-ink-2 p-5 ring-1 ring-gold/15 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-3xl font-bold text-gold">{formatoPrecio(p.precio, p.operacion)}</p>
                   {p.precioAnterior && p.precioAnterior > p.precio && (
@@ -222,7 +222,7 @@ export default async function FichaInmueble({ params }: { params: Promise<{ id: 
             </div>
 
             <aside className="flex flex-col gap-6">
-              <div className="rounded-[20px] bg-ink-2 p-6 ring-1 ring-gold/15">
+              <div className="rounded-lg bg-ink-2 p-6 ring-1 ring-gold/15">
                 <PideInfoForm referencia={referencia} />
               </div>
               {p.operacion === "venta" && <Calculadora precio={p.precio} />}

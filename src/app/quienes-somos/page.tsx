@@ -54,7 +54,7 @@ export default function QuienesSomos() {
           </div>
           <div className="flex flex-col gap-6">
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2px] ring-1 ring-gold/25">
-              <Image src="/sites/solyhogar/fundador.jpg" alt="Fundador de Sol & Hogar Inmobiliaria" fill className="object-cover object-top" sizes="(min-width:1024px) 520px, 100vw" />
+              <Image src="/sites/solyhogar/fundador-marca.jpg" alt="Fundador de Sol & Hogar Inmobiliaria junto al logotipo" fill className="object-cover object-top" sizes="(min-width:1024px) 520px, 100vw" />
             </div>
             <ListaContacto />
           </div>

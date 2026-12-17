@@ -35,7 +35,6 @@ function Hero() {
       className="relative isolate flex min-h-[620px] items-center justify-center overflow-hidden bg-ink px-4 py-24"
     >
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_35%,rgba(201,164,108,0.16),transparent_62%)]" />
-      <LogoMark className="absolute -bottom-28 -right-28 -z-10 w-[520px] opacity-[0.035]" />
 
       <div className="flex flex-col items-center text-center">
         <LogoStacked />
@@ -147,15 +146,23 @@ function Inmuebles() {
 function Banner() {
   return (
     <section className="bg-ink-2 px-4 py-12 sm:px-[45px]">
-      <div className="relative mx-auto flex min-h-[320px] max-w-[1350px] items-end justify-end overflow-hidden rounded-[2px] bg-[linear-gradient(115deg,#0b0a09_0%,#17140f_50%,#2e2518_100%)] p-8 sm:min-h-[380px] sm:p-12">
-        <div className="pointer-events-none absolute inset-3 border border-gold/20 sm:inset-4" />
-        <LogoMark className="absolute left-10 top-1/2 w-[55%] max-w-[440px] -translate-y-1/2 opacity-[0.07] sm:left-20" />
-        <div className="relative flex flex-col items-end gap-6 text-right">
+      <div className="relative mx-auto grid max-w-[1350px] overflow-hidden rounded-[2px] bg-[#05090a] md:min-h-[420px] md:grid-cols-[1.1fr_1fr]">
+        <div className="relative aspect-square max-h-[420px] w-full md:aspect-auto md:max-h-none">
+          <Image
+            src="/sites/solyhogar/logo-dorado.jpg"
+            alt="Sol & Hogar Inmobiliaria"
+            fill
+            sizes="(min-width:768px) 600px, 100vw"
+            className="object-contain p-4 [mask-image:radial-gradient(circle_closest-side,black_70%,transparent)] md:p-6"
+          />
+        </div>
+        <div className="relative flex flex-col items-end justify-end gap-6 p-8 pt-2 text-right sm:p-12 md:pt-12">
           <p className="font-brand text-[2rem] font-medium leading-tight text-cream sm:text-[2.8rem]">
             ¿Buscas tu <span className="font-script text-[3rem] font-normal text-gold sm:text-[4rem]">próximo hogar</span>?
           </p>
           <BotonLleno href="/inmuebles">Ver inmuebles</BotonLleno>
         </div>
+        <div className="pointer-events-none absolute inset-3 border border-gold/20 sm:inset-4" />
       </div>
     </section>
   );

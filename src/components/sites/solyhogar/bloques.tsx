@@ -260,7 +260,7 @@ export function Equipo({ tamano = "md" }: { tamano?: "sm" | "md" | "lg" }) {
                 src={m.foto}
                 alt={m.nombre || m.cargo}
                 fill
-                className="origin-[42%_22%] scale-[1.9] object-cover object-top"
+                className="origin-[50%_22%] scale-[1.7] object-cover object-top"
                 sizes="160px"
               />
             ) : (

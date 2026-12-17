@@ -247,18 +247,19 @@ function Nosotros() {
             </a>
           </div>
         </div>
-        <div className="relative mx-auto w-full max-w-[440px] lg:mx-0 lg:justify-self-end">
-          <div className="absolute -bottom-4 -right-4 left-4 top-4 border border-gold/35" aria-hidden="true" />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2px]">
-            <Image
-              src="/sites/solyhogar/fundador.jpg"
-              alt="Fundador de Sol & Hogar Inmobiliaria"
-              fill
-              className="object-cover object-top"
-              sizes="(min-width:1024px) 440px, 100vw"
-            />
+        <figure className="mx-auto w-full max-w-[420px] lg:mx-0 lg:justify-self-end">
+          <div className="border border-gold/30 p-3">
+            <div className="relative aspect-[4/5] overflow-hidden bg-black">
+              <Image
+                src="/sites/solyhogar/santiago.jpg"
+                alt={datos.fundador ? `${datos.fundador}, fundador de Sol & Hogar Inmobiliaria` : "Fundador de Sol & Hogar Inmobiliaria"}
+                fill
+                className="object-cover object-center"
+                sizes="(min-width:1024px) 400px, 100vw"
+              />
+            </div>
           </div>
-        </div>
+        </figure>
       </div>
     </section>
   );

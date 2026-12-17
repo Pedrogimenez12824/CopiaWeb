@@ -22,7 +22,7 @@ export const datos = {
 };
 
 export const equipo: { nombre: string; cargo: string; foto?: string }[] = [
-  { nombre: datos.fundador, cargo: "Fundador", foto: "/sites/solyhogar/fundador.jpg" },
+  { nombre: datos.fundador, cargo: "Fundador", foto: "/sites/solyhogar/santiago.jpg" },
 ];
 
 // Datos para las páginas legales (aviso legal, privacidad y cookies).

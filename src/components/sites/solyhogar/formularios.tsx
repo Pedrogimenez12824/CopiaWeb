@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { datos, tiposInmueble } from "./datos";
+import { datos, legal, tiposInmueble } from "./datos";
 
 export const estiloCampo =
   "h-11 w-full rounded-[2px] border border-white/15 bg-white/[0.03] px-3.5 text-[0.95rem] text-cream outline-none transition placeholder:text-cream/35 focus:border-gold focus:bg-white/[0.05]";
@@ -38,7 +38,7 @@ function useEnvio(asunto: string) {
     window.location.href = `mailto:${datos.email}?subject=${encodeURIComponent(asunto)}&body=${cuerpo}`;
     setAviso(
       hayArchivo
-        ? "Se ha abierto tu correo con el mensaje preparado. Adjunta ahí tu currículum y envíalo."
+        ? "Se ha abierto tu correo con el mensaje preparado. Adjunta ahí las fotos y envíalo."
         : "Se ha abierto tu correo con el mensaje preparado. Solo tienes que enviarlo.",
     );
   }
@@ -93,16 +93,30 @@ function Mensaje({ valorInicial, placeholder, etiqueta = "Mensaje", requerido }:
 
 function Privacidad() {
   return (
-    <label className="flex items-start gap-3 text-xs leading-relaxed text-cream/65">
-      <input type="checkbox" name="privacidad" required className="mt-0.5 size-4 shrink-0 accent-gold" />
-      <span>
-        He leído y acepto la{" "}
-        <Link href="/privacidad" className="text-gold underline-offset-2 hover:underline">
+    <div className="space-y-3">
+      <label className="flex items-start gap-3 text-xs leading-relaxed text-cream/65">
+        <input type="checkbox" name="privacidad" required className="mt-0.5 size-4 shrink-0 accent-gold" />
+        <span>
+          He leído y acepto la{" "}
+          <Link href="/privacidad" className="text-gold underline-offset-2 hover:underline">
+            política de privacidad
+          </Link>
+          .
+        </span>
+      </label>
+      <p className="text-[0.7rem] leading-relaxed text-cream/40">
+        <span className="text-cream/55">Responsable:</span> {legal.titular || "Sol & Hogar Inmobiliaria"}.{" "}
+        <span className="text-cream/55">Finalidad:</span> atender tu solicitud.{" "}
+        <span className="text-cream/55">Legitimación:</span> tu consentimiento.{" "}
+        <span className="text-cream/55">Destinatarios:</span> no se ceden datos salvo obligación legal.{" "}
+        <span className="text-cream/55">Derechos:</span> acceso, rectificación, supresión y otros, escribiendo a{" "}
+        {datos.email || "nuestro correo"}. Más información en la{" "}
+        <Link href="/privacidad" className="underline underline-offset-2 hover:text-gold">
           política de privacidad
         </Link>
         .
-      </span>
-    </label>
+      </p>
+    </div>
   );
 }
 

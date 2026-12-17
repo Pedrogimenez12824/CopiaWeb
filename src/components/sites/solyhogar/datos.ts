@@ -1,5 +1,5 @@
 // Datos de la inmobiliaria. Cambia aquí lo que haga falta y se actualiza en toda la web.
-// Los campos vacíos ("") se muestran como "Por confirmar" hasta que los rellenes.
+// Los campos vacíos ("") no se muestran en la web hasta que los rellenes.
 
 export const datos = {
   nombre: "Sol & Hogar",
@@ -10,13 +10,13 @@ export const datos = {
   instagramUsuario: "solyhogar.inmobiliaria",
   instagramUrl: "https://www.instagram.com/solyhogar.inmobiliaria/",
   // Por rellenar:
-  fundador: "",
+  fundador: "Santiago Colina López",
   ciudad: "",
-  direccion: "",
+  direccion: "", // dirección de la oficina (si se deja vacía no se muestra)
   horario: "",
-  telefono: "",
-  whatsapp: "", // con prefijo, sin espacios: "+34600000000"
-  email: "",
+  telefono: "634 315 825",
+  whatsapp: "+34634315825", // con prefijo, sin espacios: "+34600000000"
+  email: "solyhogar26@gmail.com",
   // Enlace de Google Maps de la oficina (botón "Cómo llegar"). Si está vacío se usa la dirección.
   mapaUrl: "",
 };
@@ -27,9 +27,9 @@ export const equipo: { nombre: string; cargo: string; foto?: string }[] = [
 
 // Datos para las páginas legales (aviso legal, privacidad y cookies).
 export const legal = {
-  titular: "", // nombre de la persona o razón social
-  nif: "",
-  domicilio: "",
+  titular: "Santiago Colina López", // nombre de la persona o razón social
+  nif: "35490885E",
+  domicilio: "Rúa Celso Emilio Ferreiro, 22", // añadir código postal y localidad
   registro: "", // inscripción en el registro mercantil o de agentes, si aplica
 };
 
@@ -112,7 +112,3 @@ export const servicios = [
     cta: "Contactar",
   },
 ] as const;
-
-export function orPendiente(valor: string): string {
-  return valor.trim() === "" ? "Por confirmar" : valor;
-}

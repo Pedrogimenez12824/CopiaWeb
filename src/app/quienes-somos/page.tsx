@@ -49,7 +49,7 @@ export default function QuienesSomos() {
             <p className="mt-10 font-brand text-3xl text-cream">Confianza, cercanía, resultados y compromiso.</p>
             <div className="mt-8 flex flex-wrap gap-4">
               <BotonContorno href="/valoracion">Pide tu valoración gratis</BotonContorno>
-              <BotonContorno href="/contacto" className="border-white/30 text-cream">Ven a vernos</BotonContorno>
+              <BotonContorno href="/contacto" className="border-white/30 text-cream">Contacta con nosotros</BotonContorno>
             </div>
           </div>
           <div className="flex flex-col gap-6">

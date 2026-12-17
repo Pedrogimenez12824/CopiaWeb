@@ -10,7 +10,7 @@ import {
   Phone,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { datos, equipo, orPendiente } from "./datos";
+import { datos, equipo } from "./datos";
 import { BarraInferior, Footer } from "./footer";
 import { ContactForm } from "./formularios";
 import { Header } from "./header";
@@ -164,6 +164,10 @@ function DatoContacto({
   );
 }
 
+export function enlaceTelefono(): string {
+  return `tel:+34${datos.telefono.replace(/\D/g, "")}`;
+}
+
 export function enlaceMapa(): string | null {
   if (datos.mapaUrl) return datos.mapaUrl;
   if (datos.direccion)
@@ -180,53 +184,49 @@ export function ListaContacto({ className }: { className?: string }) {
         className,
       )}
     >
-      <DatoContacto Icono={MapPin}>
-        {orPendiente(datos.direccion)}
-        {mapa && (
-          <a
-            href={mapa}
-            target="_blank"
-            rel="noreferrer"
-            className="ml-2 inline-flex items-center gap-1 text-gold hover:text-gold-light"
-          >
-            <Navigation className="size-3.5" />
-            Cómo llegar
-          </a>
-        )}
-      </DatoContacto>
-      <DatoContacto Icono={Clock}>{orPendiente(datos.horario)}</DatoContacto>
-      <DatoContacto Icono={Phone}>
-        {datos.telefono ? (
-          <a href={`tel:${datos.telefono}`} className="hover:text-gold">
+      {datos.direccion && (
+        <DatoContacto Icono={MapPin}>
+          {datos.direccion}
+          {mapa && (
+            <a
+              href={mapa}
+              target="_blank"
+              rel="noreferrer"
+              className="ml-2 inline-flex items-center gap-1 text-gold hover:text-gold-light"
+            >
+              <Navigation className="size-3.5" />
+              Cómo llegar
+            </a>
+          )}
+        </DatoContacto>
+      )}
+      {datos.horario && <DatoContacto Icono={Clock}>{datos.horario}</DatoContacto>}
+      {datos.telefono && (
+        <DatoContacto Icono={Phone}>
+          <a href={enlaceTelefono()} className="hover:text-gold">
             {datos.telefono}
           </a>
-        ) : (
-          "Por confirmar"
-        )}
-      </DatoContacto>
-      <DatoContacto Icono={MessageCircle}>
-        {datos.whatsapp ? (
+        </DatoContacto>
+      )}
+      {datos.whatsapp && (
+        <DatoContacto Icono={MessageCircle}>
           <a
             href={`https://wa.me/${datos.whatsapp.replace(/\D/g, "")}`}
             target="_blank"
             rel="noreferrer"
             className="hover:text-gold"
           >
-            {datos.whatsapp}
+            WhatsApp
           </a>
-        ) : (
-          "Por confirmar"
-        )}
-      </DatoContacto>
-      <DatoContacto Icono={Mail}>
-        {datos.email ? (
+        </DatoContacto>
+      )}
+      {datos.email && (
+        <DatoContacto Icono={Mail}>
           <a href={`mailto:${datos.email}`} className="hover:text-gold">
             {datos.email}
           </a>
-        ) : (
-          "Por confirmar"
-        )}
-      </DatoContacto>
+        </DatoContacto>
+      )}
       <DatoContacto Icono={InstagramIcon}>
         <a
           href={datos.instagramUrl}

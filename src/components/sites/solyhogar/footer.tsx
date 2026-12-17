@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
-import { datos, orPendiente } from "./datos";
+import { datos } from "./datos";
+import { enlaceTelefono } from "./bloques";
 import { InstagramIcon, Logo, LogoMark } from "./logo";
 
 const tituloColumna = "text-[0.68rem] font-medium uppercase tracking-[0.3em] text-gold";
@@ -44,8 +45,8 @@ export function Footer() {
         <div className="text-sm">
           <p className={tituloColumna}>Contacto</p>
           <ul className="mt-5 space-y-3 font-light text-cream/60">
-            <li className="flex items-center gap-3"><Phone className="size-4 shrink-0 text-gold" strokeWidth={1.4} />{orPendiente(datos.telefono)}</li>
-            <li className="flex items-center gap-3"><Mail className="size-4 shrink-0 text-gold" strokeWidth={1.4} />{orPendiente(datos.email)}</li>
+            <li className="flex items-center gap-3"><Phone className="size-4 shrink-0 text-gold" strokeWidth={1.4} /><a href={enlaceTelefono()} className="transition-colors hover:text-gold">{datos.telefono}</a></li>
+            <li className="flex items-center gap-3"><Mail className="size-4 shrink-0 text-gold" strokeWidth={1.4} /><a href={`mailto:${datos.email}`} className="break-all transition-colors hover:text-gold">{datos.email}</a></li>
             <li className="flex items-center gap-3">
               <InstagramIcon className="size-4 shrink-0 text-gold" />
               <a href={datos.instagramUrl} target="_blank" rel="noreferrer" className="transition-colors hover:text-gold">
@@ -80,11 +81,11 @@ export function BarraInferior() {
           <div className="text-xs leading-snug text-cream/75">
             <p>Inmobiliaria</p>
             <p className="font-bold text-cream">Sol &amp; Hogar</p>
-            <p>{orPendiente(datos.direccion)}</p>
+            <p>{datos.direccion || "Valoración gratuita"}</p>
           </div>
           <div className="ml-6 hidden space-y-0.5 border-l border-white/15 pl-6 text-xs font-light text-cream/75 lg:block">
-            <p className="flex items-center gap-1.5"><Phone className="size-3.5 text-gold" />{orPendiente(datos.telefono)}</p>
-            <p className="flex items-center gap-1.5"><Mail className="size-3.5 text-gold" />{orPendiente(datos.email)}</p>
+            <p className="flex items-center gap-1.5"><Phone className="size-3.5 text-gold" /><a href={enlaceTelefono()} className="hover:text-gold">{datos.telefono}</a></p>
+            <p className="flex items-center gap-1.5"><Mail className="size-3.5 text-gold" /><a href={`mailto:${datos.email}`} className="hover:text-gold">{datos.email}</a></p>
             <p className="flex items-center gap-1.5"><InstagramIcon className="size-3.5 text-gold" />@{datos.instagramUsuario}</p>
           </div>
         </div>

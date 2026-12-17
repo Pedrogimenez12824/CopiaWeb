@@ -241,14 +241,26 @@ export function ListaContacto({ className }: { className?: string }) {
   );
 }
 
-export function Equipo({ tamano = "md" }: { tamano?: "sm" | "md" | "lg" }) {
+export function Equipo({
+  tamano = "md",
+  centrado = false,
+}: {
+  tamano?: "sm" | "md" | "lg";
+  centrado?: boolean;
+}) {
   const foto = { sm: "size-[56px]", md: "size-[72px]", lg: "size-[120px]" }[
     tamano
   ];
   return (
-    <div className="flex flex-wrap gap-10">
+    <div className={cn("flex flex-wrap gap-10", centrado && "justify-center")}>
       {equipo.map((m, i) => (
-        <div key={i} className="flex items-center gap-4">
+        <div
+          key={i}
+          className={cn(
+            "flex items-center gap-4",
+            centrado && "flex-col gap-5 text-center",
+          )}
+        >
           <div
             className={cn(
               "relative shrink-0 overflow-hidden rounded-full bg-ink ring-1 ring-gold/40",
@@ -260,7 +272,7 @@ export function Equipo({ tamano = "md" }: { tamano?: "sm" | "md" | "lg" }) {
                 src={m.foto}
                 alt={m.nombre || m.cargo}
                 fill
-                className="origin-[50%_22%] scale-[1.7] object-cover object-top"
+                className="origin-[50%_20%] scale-[1.6] object-cover object-top"
                 sizes="160px"
               />
             ) : (
@@ -338,12 +350,12 @@ export function Contacto({
             Datos de contacto
           </h3>
           <ListaContacto className="mt-8 grid justify-start gap-x-10 gap-y-5 rounded-none border-0 p-0 sm:grid-cols-2 sm:justify-stretch lg:grid-cols-3" />
-          <div className="mt-10 border-t border-gold/15 pt-8">
+          <div className="mt-10 border-t border-gold/15 pt-10 text-center">
             <p className="text-[0.68rem] font-medium uppercase tracking-[0.3em] text-cream/50">
               Nuestro equipo
             </p>
-            <div className="mt-5">
-              <Equipo />
+            <div className="mt-6">
+              <Equipo tamano="lg" centrado />
             </div>
           </div>
         </div>

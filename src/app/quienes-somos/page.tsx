@@ -62,11 +62,11 @@ export default function QuienesSomos() {
       </section>
 
       <section className="bg-ink-2 px-4 py-16 sm:px-[45px]">
-        <div className="mx-auto max-w-[1350px]">
+        <div className="mx-auto max-w-[1350px] text-center">
           <p className="text-xs font-bold tracking-[0.3em] text-gold">QUIÉN ES QUIÉN</p>
           <h2 className="mt-2 font-brand text-[2rem] font-semibold leading-tight text-cream sm:text-[2.5rem]">Nuestro equipo</h2>
-          <div className="mt-8">
-            <Equipo tamano="lg" />
+          <div className="mt-10">
+            <Equipo tamano="lg" centrado />
           </div>
         </div>
       </section>

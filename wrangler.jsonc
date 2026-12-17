@@ -1,0 +1,10 @@
+// Publicación de la web de Sol & Hogar en Cloudflare (Workers con archivos estáticos).
+// Cloudflare sirve tal cual la carpeta docs/, que contiene la web completa en index.html.
+{
+  "name": "sol-hogar-inmobiliaria",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": "./docs",
+    "not_found_handling": "404-page"
+  }
+}

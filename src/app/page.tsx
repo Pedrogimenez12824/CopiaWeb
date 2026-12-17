@@ -219,7 +219,7 @@ function Noticias() {
 
 function Nosotros() {
   return (
-    <section id="nosotros" className="scroll-mt-16 bg-ink-2 px-4 py-20 sm:px-[45px] sm:py-28">
+    <section id="nosotros" className="scroll-mt-16 bg-ink px-4 py-20 sm:px-[45px] sm:py-28">
       <div className="mx-auto grid max-w-[1350px] items-center gap-14 lg:grid-cols-[1.3fr_1fr] lg:gap-24">
         <div>
           <Antetitulo>Sobre nosotros</Antetitulo>
@@ -331,11 +331,11 @@ export default function Home() {
       <Accesos />
       <Inmuebles />
       <Banner />
-      <Noticias />
       <Nosotros />
       <Valores />
       <Servicios />
       <Contacto />
+      <Noticias />
     </Pagina>
   );
 }

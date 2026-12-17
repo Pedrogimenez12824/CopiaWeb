@@ -73,26 +73,25 @@ export function Footer() {
 export function BarraInferior() {
   const whatsapp = datos.whatsapp ? `https://wa.me/${datos.whatsapp.replace(/\D/g, "")}` : null;
   const accionMovil =
-    "flex flex-col items-center justify-center gap-1 text-[0.62rem] font-medium uppercase tracking-[0.16em]";
+    "flex min-w-0 flex-col items-center justify-center gap-1 whitespace-nowrap text-[0.6rem] font-medium uppercase tracking-[0.1em] min-[400px]:text-[0.62rem] min-[400px]:tracking-[0.14em]";
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-gold/30 bg-[#0d0c0b] shadow-[0_-12px_30px_rgba(0,0,0,0.45)]">
       {/* Móvil: tres accesos directos */}
-      <nav aria-label="Contacto rápido" className="grid h-[60px] grid-cols-3 md:hidden">
+      <nav aria-label="Contacto rápido" className="grid h-[60px] grid-cols-4 md:hidden">
         <a href={enlaceTelefono()} className={`${accionMovil} text-cream/85 active:bg-white/5`}>
           <Phone className="size-[18px] text-gold" strokeWidth={1.6} />
           Llamar
         </a>
-        {whatsapp ? (
-          <a href={whatsapp} target="_blank" rel="noreferrer" className={`${accionMovil} border-x border-white/10 text-cream/85 active:bg-white/5`}>
+        {whatsapp && (
+          <a href={whatsapp} target="_blank" rel="noreferrer" className={`${accionMovil} border-l border-white/10 text-cream/85 active:bg-white/5`}>
             <MessageCircle className="size-[18px] text-gold" strokeWidth={1.6} />
             WhatsApp
           </a>
-        ) : (
-          <Link href="/valoracion" className={`${accionMovil} border-x border-white/10 text-cream/85 active:bg-white/5`}>
-            <Tag className="size-[18px] text-gold" strokeWidth={1.6} />
-            Vender
-          </Link>
         )}
+        <Link href="/valoracion" className={`${accionMovil} border-l border-white/10 text-cream/85 active:bg-white/5`}>
+          <Tag className="size-[18px] text-gold" strokeWidth={1.6} />
+          Vender
+        </Link>
         <Link href="/contacto" className={`${accionMovil} bg-gold text-ink active:bg-gold-light`}>
           <Mail className="size-[18px]" strokeWidth={1.6} />
           Contactar
@@ -100,8 +99,8 @@ export function BarraInferior() {
       </nav>
 
       {/* Escritorio */}
-      <div className="mx-auto hidden h-[64px] max-w-[1350px] items-center justify-between gap-6 px-[45px] md:flex">
-        <div className="flex items-center gap-8 text-sm text-cream/80">
+      <div className="mx-auto hidden h-[64px] max-w-[1350px] items-center justify-between gap-6 px-6 md:flex lg:px-[45px]">
+        <div className="flex items-center gap-6 whitespace-nowrap text-sm text-cream/80 lg:gap-8">
           <a href={enlaceTelefono()} className="inline-flex items-center gap-2.5 transition-colors hover:text-gold">
             <Phone className="size-4 text-gold" strokeWidth={1.6} />
             {datos.telefono}
@@ -112,14 +111,14 @@ export function BarraInferior() {
               WhatsApp
             </a>
           )}
-          <a href={`mailto:${datos.email}`} className="hidden items-center gap-2.5 transition-colors hover:text-gold lg:inline-flex">
+          <a href={`mailto:${datos.email}`} className="hidden items-center gap-2.5 transition-colors hover:text-gold xl:inline-flex">
             <Mail className="size-4 text-gold" strokeWidth={1.6} />
             {datos.email}
           </a>
         </div>
-        <div className="flex items-center gap-8">
+        <div className="flex items-center gap-6 lg:gap-8">
           <Link href="/valoracion" className="whitespace-nowrap text-[0.72rem] font-medium uppercase tracking-[0.2em] text-gold transition-colors hover:text-gold-light">
-            Valora tu casa gratis
+            Vende tu casa
           </Link>
           <Link href="/contacto" className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-[2px] bg-gold px-5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-ink transition hover:bg-gold-light">
             Contacta con nosotros

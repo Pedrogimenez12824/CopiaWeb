@@ -75,7 +75,7 @@ export function BarraInferior() {
   const accionMovil =
     "flex min-w-0 flex-col items-center justify-center gap-1 whitespace-nowrap text-[0.6rem] font-medium uppercase tracking-[0.1em] min-[400px]:text-[0.62rem] min-[400px]:tracking-[0.14em]";
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-gold/30 bg-[#0d0c0b] shadow-[0_-12px_30px_rgba(0,0,0,0.45)]">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-gold/30 bg-ink shadow-[0_-10px_30px_rgba(0,0,0,0.18)]">
       {/* Móvil: tres accesos directos */}
       <nav aria-label="Contacto rápido" className="grid h-[60px] grid-cols-4 md:hidden">
         <a href={enlaceTelefono()} className={`${accionMovil} text-cream/85 active:bg-white/5`}>

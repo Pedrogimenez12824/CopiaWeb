@@ -148,14 +148,14 @@ function Inmuebles() {
 function Banner() {
   return (
     <section className="bg-ink px-4 py-12 sm:px-[45px]">
-      <div className="oscuro relative mx-auto grid max-w-[1350px] overflow-hidden rounded-[20px] bg-[#05090a] md:min-h-[420px] md:grid-cols-[1.1fr_1fr]">
+      <div className="oscuro relative mx-auto grid max-w-[1350px] overflow-hidden rounded-[20px] bg-ink md:min-h-[420px] md:grid-cols-[1.1fr_1fr]">
         <div className="relative aspect-square max-h-[420px] w-full md:aspect-auto md:max-h-none">
           <Image
             src="/sites/solyhogar/logo-dorado.jpg"
             alt="Sol & Hogar Inmobiliaria"
             fill
             sizes="(min-width:768px) 600px, 100vw"
-            className="object-contain p-4 [mask-image:radial-gradient(circle_closest-side,black_70%,transparent)] md:p-6"
+            className="object-contain p-4 mix-blend-lighten [mask-image:radial-gradient(circle_closest-side,black_70%,transparent)] md:p-6"
           />
         </div>
         <div className="relative flex flex-col items-end justify-end gap-6 p-8 pt-2 text-right sm:p-12 md:pt-12">

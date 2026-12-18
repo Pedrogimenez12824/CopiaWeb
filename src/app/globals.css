@@ -10,10 +10,10 @@
   --color-gold: #c9a46c;
   --color-gold-light: #e3c999;
   --color-cream: #f4eee4;
-  --color-ink: #0a0a0a;
-  --color-ink-2: #100f0e;
-  --color-ink-3: #1a1816;
-  --color-panel: #161411;
+  --color-ink: #1d1a17;
+  --color-ink-2: #23201c;
+  --color-ink-3: #2d2924;
+  --color-panel: #27231f;
 }
 
 @theme inline {
@@ -202,11 +202,11 @@
 /* Zonas claras (como la web de referencia): fondos blancos y gris cálido, texto oscuro
    y dorado más oscuro para que se lea bien sobre blanco. */
 .claro {
-  --color-ink: #ffffff;
-  --color-ink-2: #f6f3ee;
-  --color-ink-3: #ede8df;
-  --color-panel: #ffffff;
-  --color-cream: #2b2520;
+  --color-ink: #faf7f2;
+  --color-ink-2: #f1ebe1;
+  --color-ink-3: #e7dfd2;
+  --color-panel: #fffdf9;
+  --color-cream: #3a322b;
   --color-gold: #a8813f;
   --color-gold-light: #8a6830;
   --color-white: #1c1814;
@@ -214,10 +214,10 @@
 }
 /* Zonas oscuras dentro de una zona clara (portada, banner, cabeceras). */
 .oscuro {
-  --color-ink: #0a0a0a;
-  --color-ink-2: #100f0e;
-  --color-ink-3: #1a1816;
-  --color-panel: #161411;
+  --color-ink: #1d1a17;
+  --color-ink-2: #23201c;
+  --color-ink-3: #2d2924;
+  --color-panel: #27231f;
   --color-cream: #f4eee4;
   --color-gold: #c9a46c;
   --color-gold-light: #e3c999;

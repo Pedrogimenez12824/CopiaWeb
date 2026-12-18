@@ -17,7 +17,7 @@ import { Header } from "./header";
 import { InstagramIcon, LogoMark } from "./logo";
 
 const estiloBoton =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-[2px] px-7 text-[0.75rem] font-medium uppercase tracking-[0.2em] transition-colors";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-full px-8 text-[0.75rem] font-medium uppercase tracking-[0.2em] transition-colors";
 
 export function BotonContorno({
   href,
@@ -109,7 +109,7 @@ export function Pagina({ children }: { children: ReactNode }) {
     <>
       <Header />
       <main className="flex-1 pb-[60px] sm:pb-[64px]">
-        {children}
+        <div className="claro">{children}</div>
         <Footer />
       </main>
       <BarraInferior />
@@ -129,7 +129,7 @@ export function Cabecera({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative isolate overflow-hidden border-b border-gold/15 bg-ink px-4 pb-16 pt-16 sm:px-[45px] sm:pb-24 sm:pt-24">
+    <section className="oscuro relative isolate overflow-hidden border-b border-gold/15 bg-ink px-4 pb-16 pt-16 sm:px-[45px] sm:pb-24 sm:pt-24">
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_15%_0%,rgba(201,164,108,0.12),transparent_55%)]" />
       <div className="mx-auto max-w-[1350px]">
         {antetitulo && <Antetitulo>{antetitulo}</Antetitulo>}
@@ -156,7 +156,7 @@ function DatoContacto({
 }) {
   return (
     <li className="flex items-center gap-4 text-sm text-cream/85">
-      <span className="grid size-10 shrink-0 place-items-center border border-gold/25 text-gold">
+      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gold/10 text-gold">
         <Icono className="size-[17px]" />
       </span>
       <span className="min-w-0 break-words">{children}</span>
@@ -327,7 +327,7 @@ export function Contacto({
   return (
     <section
       id={id}
-      className="scroll-mt-16 bg-ink-2 px-4 py-20 sm:px-[45px] sm:py-28"
+      className="scroll-mt-16 bg-ink px-4 py-20 sm:px-[45px] sm:py-28"
     >
       <div className="mx-auto max-w-[1100px]">
         {intro && (
@@ -341,11 +341,11 @@ export function Contacto({
           </div>
         )}
 
-        <div className="rounded-[2px] border border-gold/20 bg-ink p-6 sm:p-10">
+        <div className="rounded-[20px] bg-panel p-6 shadow-[0_6px_24px_rgba(40,30,15,0.08)] sm:p-10">
           <ContactForm titulo="Escríbenos" />
         </div>
 
-        <div className="mt-8 rounded-[2px] border border-gold/20 bg-ink p-6 sm:p-10">
+        <div className="mt-8 rounded-[20px] bg-ink-2 p-6 sm:p-10">
           <h3 className="font-brand text-[1.9rem] font-medium leading-tight text-cream">
             Datos de contacto
           </h3>

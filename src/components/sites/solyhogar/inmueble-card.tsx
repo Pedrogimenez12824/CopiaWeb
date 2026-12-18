@@ -23,7 +23,7 @@ export function InmuebleCard({ inmueble: p }: { inmueble: Inmueble }) {
 
   return (
     <Link href={`/inmuebles/${p.id}`} className="group flex flex-col">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-[linear-gradient(160deg,#1c1813_0%,#0e0d0c_70%)]">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-[linear-gradient(160deg,#f3ede3_0%,#e3d8c6_100%)]">
         {p.fotos?.[0] ? (
           <Image
             src={p.fotos[0]}
@@ -33,7 +33,7 @@ export function InmuebleCard({ inmueble: p }: { inmueble: Inmueble }) {
             sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
           />
         ) : (
-          <LogoMark className="absolute inset-0 m-auto w-20 opacity-20" />
+          <LogoMark className="absolute inset-0 m-auto w-24 opacity-60" />
         )}
         <span className="absolute left-4 top-4 bg-ink/80 px-3 py-1.5 text-[0.62rem] font-medium uppercase tracking-[0.25em] text-gold">
           {p.operacion === "venta" ? "En venta" : "En alquiler"}

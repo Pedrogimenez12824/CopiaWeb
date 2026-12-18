@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { datos, legal, tiposInmueble } from "./datos";
 
 export const estiloCampo =
-  "h-11 w-full rounded-[2px] border border-white/15 bg-white/[0.03] px-3.5 text-[0.95rem] text-cream outline-none transition placeholder:text-cream/35 focus:border-gold focus:bg-white/[0.05]";
+  "h-11 w-full rounded-lg border border-transparent bg-ink-3/70 px-3.5 text-[0.95rem] text-cream outline-none transition placeholder:text-cream/40 focus:border-gold focus:bg-ink";
 const estiloEtiqueta = "mb-2 block text-[0.68rem] font-medium uppercase tracking-[0.16em] text-cream/60";
 
 // Mientras la web no tenga servidor de correo, los formularios abren el correo del visitante
@@ -126,7 +126,7 @@ function Enviar({ aviso, ancho = "sm:w-[210px]" }: { aviso: string | null; ancho
       <button
         type="submit"
         className={cn(
-          "ml-auto h-12 w-full rounded-[2px] bg-gold text-[0.75rem] font-medium uppercase tracking-[0.2em] text-ink transition hover:bg-gold-light",
+          "ml-auto h-12 w-full rounded-full bg-gold text-[0.75rem] font-medium uppercase tracking-[0.2em] text-ink transition hover:bg-gold-light",
           ancho,
         )}
       >

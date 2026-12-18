@@ -32,7 +32,7 @@ function Hero() {
   return (
     <section
       id="inicio"
-      className="relative isolate flex min-h-[620px] items-center justify-center overflow-hidden bg-ink px-4 py-24"
+      className="oscuro relative isolate flex min-h-[620px] items-center justify-center overflow-hidden bg-ink px-4 py-24"
     >
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_35%,rgba(201,164,108,0.16),transparent_62%)]" />
 
@@ -64,6 +64,7 @@ function Accesos() {
       texto: "Consulta los pisos, casas y locales que tenemos disponibles. Te ayudamos a estrenar tu nuevo hogar.",
       enlace: "/inmuebles",
       cta: "Ver inmuebles",
+      fondo: "bg-[#f1ebdf]",
     },
     {
       id: "valoracion",
@@ -73,19 +74,20 @@ function Accesos() {
       texto: "Pídenos una valoración gratuita y te diremos cuánto vale tu casa para que puedas venderla rápidamente.",
       enlace: "/valoracion",
       cta: "Valoración gratuita",
+      fondo: "bg-[#e5ecef]",
     },
   ];
   return (
-    <section className="bg-ink-2 px-4 py-16 sm:px-[45px] sm:py-20">
+    <section className="bg-ink px-4 py-16 sm:px-[45px] sm:py-20">
       <div className="mx-auto grid max-w-[1350px] gap-6 md:grid-cols-2 md:gap-8">
-        {tarjetas.map(({ id, Icono, etiqueta, titulo, texto, enlace, cta }) => (
+        {tarjetas.map(({ id, Icono, etiqueta, titulo, texto, enlace, cta, fondo }) => (
           <Link
             key={id}
             id={id}
             href={enlace}
-            className="group flex scroll-mt-24 flex-col gap-6 rounded-[2px] border border-gold/20 bg-panel p-8 transition-colors hover:border-gold/50 sm:flex-row sm:items-center sm:gap-10 sm:p-10"
+            className={`group flex scroll-mt-24 flex-col gap-6 rounded-[20px] p-8 transition-shadow hover:shadow-[0_10px_30px_rgba(40,30,15,0.12)] sm:flex-row sm:items-center sm:gap-10 sm:p-10 ${fondo}`}
           >
-            <span className="grid size-20 shrink-0 place-items-center border border-gold/30 text-gold transition-colors group-hover:border-gold sm:size-24">
+            <span className="grid size-20 shrink-0 place-items-center rounded-full bg-panel text-gold shadow-sm transition-transform group-hover:scale-105 sm:size-24">
               <Icono className="size-8 sm:size-9" strokeWidth={1.1} />
             </span>
             <div>
@@ -107,7 +109,7 @@ function Accesos() {
 function Inmuebles() {
   const huecos = inmuebles.length === 0;
   return (
-    <section id="inmuebles" className="scroll-mt-16 bg-ink px-4 py-20 sm:px-[45px] sm:py-28">
+    <section id="inmuebles" className="scroll-mt-16 bg-ink-2 px-4 py-20 sm:px-[45px] sm:py-28">
       <div className="mx-auto max-w-[1350px]">
         <div className="flex flex-col items-center text-center">
           <Antetitulo>Nuestra cartera</Antetitulo>
@@ -116,14 +118,14 @@ function Inmuebles() {
         <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {huecos
             ? Array.from({ length: 4 }, (_, i) => (
-                <div key={i} className="group">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-[linear-gradient(160deg,#1c1813_0%,#0e0d0c_70%)]">
-                    <LogoMark className="absolute inset-0 m-auto w-20 opacity-20" />
-                    <span className="absolute left-4 top-4 bg-ink/80 px-3 py-1.5 text-[0.62rem] font-medium uppercase tracking-[0.25em] text-gold">
+                <div key={i} className="group overflow-hidden rounded-[20px] bg-panel shadow-[0_6px_24px_rgba(40,30,15,0.08)]">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[linear-gradient(160deg,#f3ede3_0%,#e3d8c6_100%)]">
+                    <LogoMark className="absolute inset-0 m-auto w-24 opacity-60" />
+                    <span className="absolute left-4 top-4 rounded-full bg-panel px-3 py-1.5 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-gold shadow-sm">
                       Próximamente
                     </span>
                   </div>
-                  <div className="border-b border-gold/15 pb-5 pt-5">
+                  <div className="p-5">
                     <p className="font-brand text-2xl font-medium text-cream/80">Nuevo inmueble</p>
                     <p className="mt-1 text-sm font-light text-cream/50">Muy pronto disponible</p>
                   </div>
@@ -145,8 +147,8 @@ function Inmuebles() {
 
 function Banner() {
   return (
-    <section className="bg-ink-2 px-4 py-12 sm:px-[45px]">
-      <div className="relative mx-auto grid max-w-[1350px] overflow-hidden rounded-[2px] bg-[#05090a] md:min-h-[420px] md:grid-cols-[1.1fr_1fr]">
+    <section className="bg-ink px-4 py-12 sm:px-[45px]">
+      <div className="oscuro relative mx-auto grid max-w-[1350px] overflow-hidden rounded-[20px] bg-[#05090a] md:min-h-[420px] md:grid-cols-[1.1fr_1fr]">
         <div className="relative aspect-square max-h-[420px] w-full md:aspect-auto md:max-h-none">
           <Image
             src="/sites/solyhogar/logo-dorado.jpg"
@@ -162,7 +164,7 @@ function Banner() {
           </p>
           <BotonLleno href="/inmuebles">Ver inmuebles</BotonLleno>
         </div>
-        <div className="pointer-events-none absolute inset-3 border border-gold/20 sm:inset-4" />
+        <div className="pointer-events-none absolute inset-3 rounded-[14px] border border-gold/20 sm:inset-4" />
       </div>
     </section>
   );
@@ -171,7 +173,7 @@ function Banner() {
 function Noticias() {
   if (noticias.length === 0) return null;
   return (
-    <section className="bg-ink px-4 py-20 sm:px-[45px] sm:py-28">
+    <section className="bg-ink-2 px-4 py-20 sm:px-[45px] sm:py-28">
       <div className="mx-auto max-w-[1350px]">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -182,8 +184,8 @@ function Noticias() {
         </div>
         <div className="mt-12 grid gap-8 md:grid-cols-3">
           {noticias.slice(0, 3).map((n) => (
-            <Link key={n.slug} href={`/noticias/${n.slug}`} className="group flex flex-col">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[2px] bg-[linear-gradient(160deg,#1c1813_0%,#0e0d0c_70%)]">
+            <Link key={n.slug} href={`/noticias/${n.slug}`} className="group flex flex-col overflow-hidden rounded-[20px] bg-panel shadow-[0_6px_24px_rgba(40,30,15,0.08)]">
+              <div className="relative aspect-[16/10] overflow-hidden bg-[linear-gradient(160deg,#f3ede3_0%,#e3d8c6_100%)]">
                 {n.imagen ? (
                   <Image
                     src={n.imagen}
@@ -193,10 +195,11 @@ function Noticias() {
                     sizes="(min-width:768px) 33vw, 100vw"
                   />
                 ) : (
-                  <LogoMark className="absolute inset-0 m-auto w-20 opacity-20" />
+                  <LogoMark className="absolute inset-0 m-auto w-24 opacity-60" />
                 )}
               </div>
-              <p className="mt-6 text-[0.68rem] font-medium uppercase tracking-[0.25em] text-gold">
+              <div className="flex flex-1 flex-col p-6 sm:p-7">
+              <p className="text-[0.68rem] font-medium uppercase tracking-[0.25em] text-gold">
                 {n.categoria}
                 <span className="mx-2 text-cream/30">|</span>
                 <span className="tracking-[0.15em] text-cream/50">{formatoFecha(n.fecha)}</span>
@@ -209,6 +212,7 @@ function Noticias() {
                 Leer más
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
               </span>
+              </div>
             </Link>
           ))}
         </div>
@@ -219,7 +223,7 @@ function Noticias() {
 
 function Nosotros() {
   return (
-    <section id="nosotros" className="scroll-mt-16 bg-ink px-4 py-20 sm:px-[45px] sm:py-28">
+    <section id="nosotros" className="scroll-mt-16 bg-ink-2 px-4 py-20 sm:px-[45px] sm:py-28">
       <div className="mx-auto grid max-w-[1350px] items-center gap-14 lg:grid-cols-[1.3fr_1fr] lg:gap-24">
         <div>
           <Antetitulo>Sobre nosotros</Antetitulo>
@@ -248,8 +252,8 @@ function Nosotros() {
           </div>
         </div>
         <figure className="mx-auto w-full max-w-[420px] lg:mx-0 lg:justify-self-end">
-          <div className="border border-gold/30 p-3">
-            <div className="relative aspect-[4/5] overflow-hidden bg-black">
+          <div className="rounded-[24px] bg-panel p-3 shadow-[0_6px_24px_rgba(40,30,15,0.08)]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-black">
               <Image
                 src="/sites/solyhogar/santiago.jpg"
                 alt={datos.fundador ? `${datos.fundador}, fundador de Sol & Hogar Inmobiliaria` : "Fundador de Sol & Hogar Inmobiliaria"}
@@ -267,15 +271,15 @@ function Nosotros() {
 
 function Valores() {
   return (
-    <section className="border-y border-gold/15 bg-ink px-4 py-20 sm:px-[45px] sm:py-24">
+    <section className="bg-ink px-4 py-20 sm:px-[45px] sm:py-24">
       <div className="mx-auto max-w-[1350px]">
         <Antetitulo>Cómo trabajamos</Antetitulo>
         <TituloSeccion>Nuestros valores</TituloSeccion>
-        <div className="mt-12 grid gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {valores.map((v, i) => (
             <div
               key={v.titulo}
-              className="sm:pr-8 lg:border-l lg:border-gold/15 lg:px-8 lg:first:border-l-0 lg:first:pl-0"
+              className="rounded-[20px] bg-ink-2 p-8"
             >
               <span className="font-brand text-lg text-gold/80">0{i + 1}</span>
               <h3 className="mt-3 font-brand text-[1.9rem] font-medium text-cream">{v.titulo}</h3>
@@ -306,10 +310,10 @@ function Servicios() {
               <Link
                 key={s.titulo}
                 href={s.enlace}
-                className="group flex flex-col rounded-[2px] border border-gold/15 bg-panel p-8 transition-colors hover:border-gold/50"
+                className="group flex flex-col rounded-[20px] bg-panel p-8 shadow-[0_6px_24px_rgba(40,30,15,0.08)] transition-shadow hover:shadow-[0_10px_30px_rgba(40,30,15,0.12)]"
               >
-                <Icono className="size-8 text-gold" strokeWidth={1.1} />
-                <h3 className="mt-8 font-brand text-[1.6rem] font-medium leading-tight text-cream">{s.titulo}</h3>
+                <span className="grid size-14 place-items-center rounded-full bg-gold/10 text-gold"><Icono className="size-7" strokeWidth={1.3} /></span>
+                <h3 className="mt-6 font-brand text-[1.6rem] font-medium leading-tight text-cream">{s.titulo}</h3>
                 <p className="mt-3 flex-1 font-light leading-[1.75] text-cream/65">{s.texto}</p>
                 <span className="mt-6 inline-flex items-center gap-3 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-gold">
                   {s.cta}
